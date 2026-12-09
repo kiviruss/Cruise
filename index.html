@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e6">
+  <meta name="description" content="Атлас рек — речные круизы из Москвы. Четыре маршрута, интерактивная карта стоянок и выбор рейса по датам и цене.">
+  <title>Атлас рек — речные круизы из Москвы</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/volga-hero.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="voyages.js"></script>
+  <script defer src="stop-stories.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="ship-interiors.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#main" aria-label="Атлас рек — на главную">
+      <img src="assets/favicon.svg" alt="" width="40" height="40">
+      <span>Атлас рек<small>Речные круизы</small></span>
+    </a>
+    <nav aria-label="Разделы сайта">
+      <a href="#atlas">Маршруты</a>
+      <a href="#onboard">На борту</a>
+      <a class="button button-small" href="#sailings">Рейсы</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top wrap">
+        <div class="hero-copy">
+          <p class="eyebrow hero-label" data-motion-intro>Речные путешествия из Москвы</p>
+          <h1 id="hero-title" data-motion-intro="55">От Москвы<br>по рекам России</h1>
+          <p class="hero-intro" data-motion-intro="105">Четыре маршрута от белых ночей Петербурга до волжских просторов и берегов Дона.</p>
+          <div class="hero-actions" data-motion-intro="145">
+            <a class="button" href="#find-cruise">Найти рейс</a>
+            <a class="text-link" href="#atlas">Открыть атлас</a>
+          </div>
+        </div>
+        <figure class="hero-photo" id="ship-mustai" tabindex="-1" data-motion-intro="90">
+          <div class="hero-photo-frame">
+            <img src="assets/volga-hero.webp" width="1920" height="800" alt="Теплоход «Мустай Карим» с бордовой полосой и панорамным остеклением на Волге" fetchpriority="high">
+          </div>
+          <figcaption><a class="ship-name-link" href="#interior-mustai">«Мустай Карим» на Волге</a></figcaption>
+        </figure>
+      </div>
+      <div class="finder wrap" id="find-cruise" tabindex="-1" data-motion-enter>
+        <form id="quick-search" class="finder-form" action="#sailings">
+          <div class="finder-title"><strong>Найти рейс</strong><span>Из Москвы</span></div>
+          <label class="field">Направление<select id="quick-route" name="route"><option value="all">Все направления</option></select></label>
+          <label class="field">Месяц отправления<select id="quick-month" name="month"><option value="all">Любой месяц</option></select></label>
+          <button class="button" type="submit">Показать рейсы</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="atlas" class="atlas section-space wrap" aria-labelledby="atlas-title">
+      <div class="section-heading" data-motion-enter>
+        <div><p class="eyebrow">Карта путешествий</p><h2 id="atlas-title">Четыре пути из Москвы</h2></div>
+        <p>Выберите направление и откройте остановки на карте. У каждой — свои места, ради которых стоит сойти на берег.</p>
+      </div>
+      <div id="route-picker" class="route-picker" aria-label="Направления круизов"></div>
+      <div class="atlas-layout">
+        <div class="map-column">
+          <div class="map-panel" id="map-panel" data-motion-enter>
+            <svg id="voyage-map" viewBox="0 0 760 490" aria-label="Схема маршрута и остановок"></svg>
+            <span class="map-note">Схема маршрута</span>
+          </div>
+          <div class="stop-list" id="stop-list" aria-label="Остановки на маршруте"></div>
+        </div>
+        <div class="port-panel">
+          <div class="port-detail" id="port-detail" aria-live="polite"></div>
+          <button class="text-link route-cta" id="route-cta" type="button">Посмотреть рейсы по маршруту</button>
+        </div>
+      </div>
+      <section id="stop-story" class="stop-story" aria-labelledby="story-title" tabindex="-1" hidden>
+        <figure>
+          <div class="story-media">
+            <div class="story-copy" data-motion-enter>
+              <p class="eyebrow" id="story-route"></p>
+              <h3 id="story-title"></h3>
+              <p id="story-text"></p>
+            </div>
+          </div>
+          <figcaption class="story-credit"><span id="story-caption"></span> <a id="story-source"></a> · <a id="story-license"></a></figcaption>
+        </figure>
+        <div class="story-actions">
+          <button class="text-link" id="story-sailings" type="button">Посмотреть рейсы по маршруту</button>
+          <a class="text-link" href="#atlas">К карте и остановкам</a>
+        </div>
+      </section>
+      <noscript><p>Для интерактивной карты и выбора рейса включите JavaScript. Маршруты из Москвы: Санкт-Петербург, Нижний Новгород, Астрахань и Ростов-на-Дону.</p></noscript>
+    </section>
+
+    <section id="sailings" class="sailings section-space" aria-labelledby="sailings-title">
+      <div class="wrap">
+        <div class="section-heading" data-motion-enter>
+          <div><p class="eyebrow">Календарь круизов</p><h2 id="sailings-title" tabindex="-1">Выберите свой рейс</h2></div>
+          <p>Расписание демонстрационное.</p>
+        </div>
+        <div class="filters" aria-label="Фильтры рейсов">
+          <label class="field">Направление<select id="filter-route"><option value="all">Все направления</option></select></label>
+          <label class="field">Теплоход<select id="filter-ship"><option value="all">Все теплоходы</option></select></label>
+          <label class="field">Месяц<select id="filter-month"><option value="all">Любой месяц</option></select></label>
+          <label class="field">Сортировка<select id="filter-sort"><option value="date">По дате</option><option value="price">Дешевле</option><option value="price-desc">Дороже</option></select></label>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div id="sailing-list" class="sailing-list"></div>
+        <button id="show-all" class="button button-outline" type="button" hidden>Показать все рейсы</button>
+      </div>
+    </section>
+
+    <section id="onboard" class="onboard section-space wrap" aria-labelledby="onboard-title">
+      <div class="section-heading" data-motion-enter>
+        <div><p class="eyebrow">На борту</p><h2 id="onboard-title">Комфорт с видом на реку</h2></div>
+        <p>Посмотрите, как выглядят теплоходы с воды, и загляните в их салоны, рестораны и каюты.</p>
+      </div>
+      <div class="ship-portraits">
+        <h3>Теплоходы на реке</h3>
+        <div class="ship-gallery">
+          <figure id="ship-pushkin" tabindex="-1" data-motion-enter>
+            <img src="assets/alexander-pushkin.webp" width="1120" height="747" loading="lazy" alt="Вид на теплоход с носа и сбоку, за кормой виден лесистый берег">
+            <figcaption><a class="ship-name-link" href="#interior-pushkin">«Александр Пушкин»</a></figcaption>
+          </figure>
+          <figure id="ship-rostropovich" tabindex="-1" data-motion-enter="85">
+            <img src="assets/mstislav-rostropovich.webp" width="1120" height="747" loading="lazy" alt="Белый теплоход проходит вдоль берега, за носом поднимается волна">
+            <figcaption><a class="ship-name-link" href="#interior-rostropovich">«Мстислав Ростропович»</a></figcaption>
+          </figure>
+          <figure id="ship-korotkov" tabindex="-1" data-motion-enter>
+            <img src="assets/konstantin-korotkov.webp" width="1120" height="747" loading="lazy" alt="Теплоход и его отражение на спокойной реке">
+            <figcaption><a class="ship-name-link" href="#interior-korotkov">«Константин Коротков»</a></figcaption>
+          </figure>
+          <figure data-motion-enter="85">
+            <img src="assets/volga-hero.webp" width="1920" height="800" loading="lazy" alt="Теплоход «Мустай Карим» с панорамными окнами на Волге на рассвете">
+            <figcaption><a class="ship-name-link" href="#interior-mustai">«Мустай Карим»</a></figcaption>
+          </figure>
+        </div>
+      </div>
+      <section class="ship-interiors" aria-labelledby="ship-interiors-title">
+        <h3 id="ship-interiors-title" data-motion-enter>Интерьеры теплоходов</h3>
+        <div id="interior-tabs" class="interior-tabs" role="tablist" aria-label="Выбрать теплоход">
+          <button type="button" role="tab" id="interior-pushkin" data-interior-ship="pushkin" aria-controls="interior-panel" aria-selected="true">Александр Пушкин</button>
+          <button type="button" role="tab" id="interior-rostropovich" data-interior-ship="rostropovich" aria-controls="interior-panel" aria-selected="false" tabindex="-1">Мстислав Ростропович</button>
+          <button type="button" role="tab" id="interior-korotkov" data-interior-ship="korotkov" aria-controls="interior-panel" aria-selected="false" tabindex="-1">Константин Коротков</button>
+          <button type="button" role="tab" id="interior-mustai" data-interior-ship="mustai" aria-controls="interior-panel" aria-selected="false" tabindex="-1">Мустай Карим</button>
+        </div>
+        <div id="interior-panel" class="interior-panel" role="tabpanel" aria-labelledby="interior-pushkin" hidden>
+          <figure id="interior-stage" class="interior-stage" data-motion-enter><figcaption id="interior-photo-caption" aria-live="polite"></figcaption></figure>
+          <div id="interior-photos" class="interior-photos" role="group" aria-label="Фотографии интерьеров"></div>
+          <div class="interior-profile">
+            <h4 id="interior-ship-name"></h4>
+            <div id="interior-description" class="interior-description"></div>
+            <button type="button" class="button button-outline" id="interior-sailings">Рейсы на этом теплоходе</button>
+          </div>
+        </div>
+        <noscript><p>Для просмотра фотографий интерьеров включите JavaScript.</p></noscript>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#main" aria-label="Атлас рек — наверх">
+        <img src="assets/favicon.svg" alt="" width="40" height="40">
+        <span>Атлас рек<small>Речные круизы</small></span>
+      </a>
+      <nav aria-label="Разделы сайта в подвале"><a href="#atlas">Маршруты</a><a href="#sailings">Рейсы</a><a href="#onboard">На борту</a></nav>
+    </div>
+  </footer>
+
+  <dialog id="sailing-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button></form>
+    <div id="sailing-detail"></div>
+    <button class="button" id="dialog-route" type="button">Открыть маршрут</button>
+  </dialog>
+</body>
+</html>
