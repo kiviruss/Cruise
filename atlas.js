@@ -104,13 +104,15 @@ function renderStory() {
   storySource.href = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ', '_'))}`;
   storyLicense.textContent = license;
   storyLicense.href = photoLicenses[license];
-  storyMedia.style.setProperty('--story-position', position);
-  storyMedia.style.setProperty('--story-mobile-position', mobilePosition);
-  storyMedia.dataset.copySide = copySide;
-  storyPhoto.width = width;
-  storyPhoto.height = height;
-  storyPhoto.alt = alt;
-  storyPhoto.src = currentStop === 'kizhi' ? 'assets/kizhi.webp' : `assets/stops/${currentStop}.webp`;
+  changePhoto(storyPhoto, () => {
+    storyMedia.style.setProperty('--story-position', position);
+    storyMedia.style.setProperty('--story-mobile-position', mobilePosition);
+    storyMedia.dataset.copySide = copySide;
+    storyPhoto.width = width;
+    storyPhoto.height = height;
+    storyPhoto.alt = alt;
+    storyPhoto.src = currentStop === 'kizhi' ? 'assets/kizhi.webp' : `assets/stops/${currentStop}.webp`;
+  });
   stopStory.hidden = false;
 }
 
@@ -143,10 +145,10 @@ function animateStopChoice(key, selectedSegment) {
     { opacity: 0, transform: 'scale(2.24)' }
   ], { duration: 570, delay: highlightedPath ? 420 : 0 });
   revealAtlasElement(portDetail, { duration: 450, offset: 9, opacity: .55 });
-  revealAtlasPhoto(storyPhoto);
+
 }
 
-function setStop(key, animate = false) {
+function setStop(key, animate = false, day = programs[currentRoute].indexOf(key)) {
   currentStop = key;
   const selectedSegment = routes[currentRoute].segments.indexOf(key);
   voyageMap.querySelectorAll('.route-line').forEach((line, index) => line.classList.toggle('route-remaining', index > selectedSegment));
@@ -154,16 +156,19 @@ function setStop(key, animate = false) {
   pressed(stopList, '[data-port]', key);
   renderPort();
   renderStory();
+  showDay(day, animate);
   if (animate && !atlasMotionPreference.matches) animateStopChoice(key, selectedSegment);
 }
 
 function setRoute(key) {
   const { stops } = routes[key];
   currentRoute = key;
-  currentStop = stops.at(-1);
+  currentStop = stops[0];
   stopList.innerHTML = stops.map(id => `<button type="button" data-port="${id}">${places[id].name}</button>`).join('');
   pressed(routePicker, '[data-route]', key);
   renderMap(mapVisible);
+  fitChart();
+  startJourney();
   setStop(currentStop);
 }
 
@@ -200,14 +205,14 @@ function renderSailing(voyage) {
   const routeName = `Москва — ${places[voyage.route].name}`;
   const dates = displayDates(voyage, withinOneYear ? shortDateFormat : dateFormat);
   const nights = displayNights(voyage);
-  return `<article class="sailing-row">
+  return `<article class="sailing-row" data-vessel="${voyage.ship}">
     <div class="sailing-period"><p class="sailing-date">${dates}</p><p class="sailing-nights">${withinOneYear ? `${year} · ` : ''}${nights}</p></div>
     <div class="sailing-route">
       <h3>${routeName}</h3>
       <p class="sailing-vessel"><span>«${cruiseShips[voyage.ship]}»</span><span>Каюта «${voyage.cabin}»</span></p>
     </div>
     <div class="sailing-fare"><p class="sailing-price"><span>от</span> ${currency.format(voyage.price)}</p><p class="sailing-price-basis">за гостя</p></div>
-    <button class="button button-outline" type="button" data-voyage="${voyages.indexOf(voyage)}" aria-label="Подробнее о рейсе ${routeName}, ${displayDates(voyage)}">Подробнее</button>
+    <div class="row-tools">${choiceButtons("trips", voyage.departure)}<button class="button button-outline" type="button" data-voyage="${voyages.indexOf(voyage)}" aria-label="Подробнее о рейсе ${routeName}, ${displayDates(voyage)}">Подробнее</button></div>
   </article>`;
 }
 
@@ -251,43 +256,122 @@ function showSailings({ route = 'all', ship = 'all', month = 'all' }) {
   goToSection('sailings', document.querySelector('#sailings-title'));
 }
 
-function goToSection(id, focusTarget) {
+function goToSection(id, focusTarget, behavior = 'auto') {
   if (location.hash !== `#${id}`) {
     const url = new URL(location.href);
     url.hash = id;
     history.pushState(null, '', url);
   }
-  document.getElementById(id).scrollIntoView();
+  document.getElementById(id).scrollIntoView({ behavior });
   focusTarget.focus({ preventScroll: true });
+}
+
+// Calendar dates are all-day events. The end of an iCalendar interval is exclusive.
+function downloadVoyage(voyage) {
+  const end = new Date(voyage.arrival);
+  end.setUTCDate(end.getUTCDate() + 1);
+  const event = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Atlas Rek//Cruise//RU',
+    'BEGIN:VEVENT',
+    'UID:' + voyage.route + '-' + voyage.departure + '@atlas.invalid',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').slice(0,15) + 'Z',
+    'DTSTART;VALUE=DATE:' + voyage.departure.replaceAll('-',''),
+    'DTEND;VALUE=DATE:' + end.toISOString().slice(0,10).replaceAll('-',''),
+    'SUMMARY:Москва — ' + places[voyage.route].name + ' (пример)',
+    'DESCRIPTION:Пример рейса. Без бронирования.',
+    'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''
+  ].join('\r\n');
+  const href = URL.createObjectURL(new Blob([event],{type:'text/calendar;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = 'atlas-' + voyage.departure + '.ics';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href),30000);
 }
 
 function showSailing(index) {
   const voyage = voyages[index];
-  const stops = routes[voyage.route].stops;
-  const shipName = cruiseShips[voyage.ship];
-  const shipId = `ship-${voyage.ship}`;
-  const shipImage = document.getElementById(shipId).querySelector('img');
-  sailingDetail.innerHTML = `<p class="eyebrow">Демонстрационный рейс</p><h2 id="dialog-title">Москва — ${places[voyage.route].name}</h2>
-    <div class="dialog-meta"><span>${displayDates(voyage)}</span><span>${displayNights(voyage)}</span></div>
-    <p class="dialog-price">от ${currency.format(voyage.price)} <span>за гостя</span></p>
-    <dl class="dialog-facts">
-      <div><dt>Теплоход</dt><dd class="dialog-ship">
-        <img src="${shipImage.getAttribute('src')}" width="108" height="70" alt="">
-        <div>«${shipName}»<a class="text-link dialog-ship-link" href="#interior-${voyage.ship}" aria-label="Фото и описание теплохода «${shipName}»">Фото и описание</a></div>
-      </dd></div>
-      <div><dt>Категория каюты</dt><dd>«${voyage.cabin}»</dd></div>
-    </dl>
-    <div class="dialog-included"><h3>Что входит в стоимость</h3><p>Проживание в указанной категории каюты и питание на борту.</p></div>
-    <h3>Путь по схеме маршрута</h3>
-    <ol class="dialog-stops">${stops.map(id => `<li>${places[id].name}${places[id].underway ? ' <span>· прохождение</span>' : ''}</li>`).join('')}</ol>`;
-  dialogRoute.dataset.route = voyage.route;
+  const {route, ship, cabin, price, departure} = voyage;
+  const shipName = cruiseShips[ship];
+  const shipImage = document.querySelector('#ship-' + ship + ' img');
+  const stages = routes[route].stops.map(id => {
+    const place = places[id];
+    const day = programs[route].indexOf(id) + 1;
+    return `<li class="pass-stop">
+      <button type="button" class="pass-port" data-stop="${id}" aria-label="День ${day}. ${place.name} на карте">
+        <span>${place.name}</span><small>День ${day} ↗</small>
+      </button>
+      <p>${place.underway ? 'Прохождение без высадки' : place.sights[0]}</p>
+    </li>`;
+  }).join('');
+
+  sailingDetail.innerHTML = `
+    <div class="pass-banner">
+      <img src="${shipImage.getAttribute('src')}" alt="Теплоход «${shipName}»">
+      <p class="pass-kicker">Демонстрационный рейс</p>
+      <h2 id="dialog-title"><i>Москва →</i> ${places[route].name}</h2>
+      <p class="pass-dates">${displayDates(voyage)} <span>${displayNights(voyage)}</span></p>
+    </div>
+    <div class="pass-columns">
+      <section class="pass-plan">
+        <p class="pass-kicker">Пример программы</p><h3>Путь по дням</h3>
+        <ol>${stages}</ol>
+      </section>
+      <section class="pass-budget">
+        <p class="pass-kicker">Теплоход</p>
+        <h3><a class="dialog-ship-link" href="#interior-${ship}" aria-label="Фото и описание теплохода «${shipName}»">«${shipName}» ↗</a></h3>
+        <p>Каюта «${cabin}»</p>
+        <p class="pass-muted">Проживание и питание на борту</p>
+        <button type="button" class="pass-link cabin-shortcut" data-pick-trip="${departure}">Выбрать каюту на схеме →</button>
+        <div class="pass-stepper">Гостей
+          <div>
+            <button type="button" aria-label="Уменьшить число гостей" disabled>−</button>
+            <b>1</b>
+            <button type="button" aria-label="Увеличить число гостей">+</button>
+          </div>
+        </div>
+        <div class="pass-total"><small>Итого от</small><output aria-live="polite">${currency.format(price)}</output></div>
+        <p class="pass-muted">${currency.format(price)} за гостя · пример расчёта</p>
+        <details class="pass-muted"><summary>Как рассчитана цена?</summary>
+          <p>Минимальная цена за гостя умножается на число гостей. Размещение по каютам и скидки не учитываются.</p>
+        </details>
+        <button type="button" class="pass-calendar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18m-9 2v7m-3.5-3.5h7"/></svg> Скачать для календаря</button>
+        <p class="pass-muted">Файл .ics с датами поездки. Без бронирования.</p>
+      </section>
+    </div>`;
+  sailingDialog.querySelector('.pass-tools .choices')?.remove();
+  dialogRoute.insertAdjacentHTML('afterend', choiceButtons('trips', departure));
+  dialogRoute.dataset.route = route;
+  const [less,more] = sailingDetail.querySelectorAll('.pass-stepper button');
+  const guests = sailingDetail.querySelector('.pass-stepper b');
+  const total = sailingDetail.querySelector('output');
+  let count = 1;
+  function adjustGuests(delta) {
+    count = Math.min(8, Math.max(1, count + delta));
+    less.disabled = count === 1;
+    more.disabled = count === 8;
+    guests.textContent = count;
+    total.textContent = currency.format(count * price);
+  }
+  less.onclick = () => adjustGuests(-1);
+  more.onclick = () => adjustGuests(1);
+  sailingDetail.querySelector('.pass-calendar').onclick = () => downloadVoyage(voyage);
   sailingDialog.showModal();
+  sailingDialog.scrollTop = 0;
 }
 
-routePicker.innerHTML = Object.keys(routes).map(key => `<button type="button" data-route="${key}">${places[key].name}</button>`).join('');
+routePicker.innerHTML = Object.keys(routes).map((key,i) => {
+ const data=voyages.filter(v=>v.route===key);
+ const {author,license,file}=stopStories[key].photo;
+ return `<div class="destination"><button type="button" data-route="${key}"><img loading="lazy" alt="" src="assets/stops/${key}.webp"><small>0${i+1}</small><strong>${places[key].name}</strong><span>${displayNights(data[0])} · от ${currency.format(Math.min(...data.map(v=>v.price)))}</span></button><div class="credits"><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replaceAll(' ','_'))}">${author}</a> · <a href="${photoLicenses[license]}">${license}</a></div></div>`;
+}).join('');
+routePicker.insertAdjacentHTML('afterend','<p class="demo">Цены за гостя по демонстрационному расписанию</p>');
 routePicker.addEventListener('click', event => {
   const button = event.target.closest('[data-route]');
-  if (button) setRoute(button.dataset.route);
+  if (button) {
+    setRoute(button.dataset.route);
+    document.querySelector(".chart").scrollIntoView();
+  }
 });
 
 for (const container of [voyageMap, stopList]) {
@@ -328,6 +412,11 @@ sailingList.addEventListener('click', event => {
 });
 
 sailingDetail.addEventListener('click', event => {
+  const stop = event.target.closest('[data-stop]');
+  if (stop) {
+    openVoyageMap(stop.dataset.stop);
+    return;
+  }
   const link = event.target.closest('.dialog-ship-link');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -337,13 +426,15 @@ sailingDetail.addEventListener('click', event => {
   goToSection(shipTab.id, shipTab);
 });
 
-dialogRoute.addEventListener('click', () => {
-  const key = dialogRoute.dataset.route;
+function openVoyageMap(stop) {
   sailingDialog.close();
-  setRoute(key);
-  goToSection('atlas', routePicker.querySelector(`[data-route="${key}"]`));
-});
+  setRoute(dialogRoute.dataset.route);
+  if (stop) setStop(stop);
+  goToSection('chart-home', days.children[currentDay]);
+}
+dialogRoute.addEventListener('click', () => openVoyageMap());
 
+initCollection();
 setRoute(currentRoute);
 fillSelects();
 renderSailings();
@@ -356,3 +447,40 @@ const mapEntrance = new IntersectionObserver(([entry]) => {
   }
 }, { threshold: .22 });
 mapEntrance.observe(mapPanel);
+
+// Keep labels readable when the map resizes or opens in a dialog.
+function fitChart() {
+  const width = mapPanel.clientWidth;
+  if (!width) return;
+  const compact = width < 540;
+  const boxes = {
+    petersburg: compact ? [12, 10, 384, 340] : [-10, 0, 460, 340],
+    nizhny: compact ? [104, 126, 425, 260] : [70, 60, 510, 330],
+    astrakhan: compact ? [112, 132, 588, 390] : [60, 84, 700, 450],
+    rostov: compact ? [112, 132, 588, 390] : [60, 84, 700, 450]
+  };
+  const box = boxes[currentRoute];
+  voyageMap.setAttribute('viewBox', box.join(' '));
+  const size = compact ? Math.min(box[2] * .041, 14 * box[2] / width) : Math.max(12, 14 * box[2] / width);
+  const shifts = {
+    moscow: [0, 46, 'middle'], nizhny: [-8, 48, 'middle'],
+    yaroslavl: [0, -30, 'middle'], ples: [14, -18, 'start'],
+    kazan: [0, -36, 'middle'], samara: [0, 49, 'middle'],
+    astrakhan: [-2, 50, 'middle'], volgograd: [-12, -30, 'end'],
+    canal: [-34, 8, 'end'], rostov: [0, 53, 'middle'],
+    goritsy: [19, -10], kizhi: [17, -16], uglich: [-19, -13, 'end']
+  };
+  for (const point of voyageMap.querySelectorAll('[data-port]')) {
+    const key = point.dataset.port;
+    const label = point.querySelector('text');
+    const offsets = key === 'petersburg' ? [-35, -22, 'middle'] : compact && shifts[key] || places[key].label;
+    const [x, y, anchor = 'start'] = offsets;
+    label.setAttribute('x', x);
+    label.setAttribute('y', y);
+    label.setAttribute('text-anchor', anchor);
+    label.style.fontSize = size + 'px';
+    point.querySelector('.point-hit').setAttribute('r', compact ? size * 1.35 : 17);
+  }
+  if (boat?.isConnected) scaleBoat();
+}
+new ResizeObserver(fitChart).observe(mapPanel);

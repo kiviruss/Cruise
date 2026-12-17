@@ -1,0 +1,176 @@
+/* Design selector */
+:root, [data-style="classic"] { --design-icon:url('assets/design/classic.svg'); }
+[data-design="night"], [data-style="night"] { --design-icon:url('assets/design/night.svg'); }
+[data-design="journal"], [data-style="journal"] { --design-icon:url('assets/design/journal.svg'); }
+[data-design="cinema"], [data-style="cinema"] { --design-icon:url('assets/design/cinema.svg'); }
+[data-design="golden"], [data-style="golden"] { --design-icon:url('assets/design/golden.svg'); }
+[data-design="breeze"], [data-style="breeze"] { --design-icon:url('assets/design/breeze.svg'); }
+.design-toggle {
+  display:inline-flex; flex:none; align-items:center; gap:9px; margin-right:auto;
+  padding:7px 12px; min-height:38px; border:1px solid var(--line); border-radius:24px;
+  color:inherit; background:none; font:600 14px var(--sans);
+}
+.design-toggle:hover { border-color:currentColor; }
+.design-toggle::before, .design-options button::before {
+  content:''; width:24px; aspect-ratio:1; border-radius:50%;
+  box-shadow:0 0 0 1px #bcae8c66;
+  background:var(--design-icon) center/contain no-repeat;
+}
+#design-dialog { width:min(440px,100% - 28px); padding:26px; border:1px solid var(--line); }
+#design-dialog h2 { font-size:clamp(28px,5vw,36px); letter-spacing:-.04em; margin:0 36px 22px 0; }
+.design-options { display:grid; gap:10px; }
+.design-options button {
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:3px 14px;
+  border:1px solid var(--line); padding:15px; color:inherit; background:none;
+  text-align:left; font:600 17px/1.3 var(--sans);
+}
+.design-options button::before { grid-row:1/3; width:46px; }
+.design-options small { font-size:13px; font-weight:400; grid-column:2; color:var(--muted); }
+.design-options button:hover, .design-options button[aria-pressed=true] { border-color:currentColor; }
+.design-options button[aria-pressed=true]::after { content:'✓'; grid-column:3; grid-row:1/3; }
+@media(min-width:801px) { .masthead nav { gap:clamp(10px,1.55vw,28px); } }
+@media(min-width:801px) and (max-width:870px) {
+  .masthead { gap:10px; }
+  .masthead nav { gap:9px; }
+  .masthead .button-small { padding-inline:12px; }
+}
+@media(max-width:1180px) {
+  .masthead .saved-link span { display:none; }
+  .masthead .design-toggle { padding:7px; }
+}
+@media(max-width:910px) {
+  .masthead .design-toggle span { display:none; }
+  .masthead .design-toggle { border:0; }
+  .masthead .design-toggle::before { width:24px; }
+  .footer-inner { flex-wrap:wrap; padding-block:24px; }
+}
+@media(max-width:600px) {
+  .footer-inner { flex-direction:row; align-items:center; }
+  .footer-inner nav { width:100%; }
+  .footer-inner .design-toggle { margin:0; }
+}
+@media(max-width:400px) {
+  .masthead { gap:2px; }
+  #design-dialog { padding:18px; }
+  .design-options button { padding:12px; gap:3px 10px; }
+}
+
+/* Night. Brass details and an asymmetric, twilight cover. */
+[data-design="night"] {
+  --ink:#f7f3e9; --muted:#bbc8d6; --line:#405063; --green:#294761;
+  --green-deep:#091522; --rust:#edc888; --paper:#0d1b2a;
+  --panel:#16283b;
+}
+[data-design="night"] body { background:var(--paper); }
+[data-design="night"] .masthead { border-color:#ffffff30; }
+[data-design="night"] .brand img { filter:grayscale(1) sepia(.7) brightness(1.6); }
+[data-design="night"] .hero-top { background:#0a1a2c; height:clamp(640px,53vw,880px); }
+[data-design="night"] .hero-photo img { filter:saturate(.64) brightness(.84); }
+[data-design="night"] .hero-photo-frame::after {
+  background:linear-gradient(180deg,#061629d9,transparent 58%,#07162799),
+    linear-gradient(90deg,#051726f7,#0b2138a6 36%,transparent 72%),#0a28532b;
+}
+[data-design="night"] .hero-copy {
+  text-align:left; width:var(--wrap); margin:auto; padding-top:clamp(136px,11vw,200px);
+}
+[data-design="night"] .hero-label { color:var(--rust); justify-content:start; margin-bottom:22px; }
+[data-design="night"] .hero-label::after { display:none; }
+[data-design="night"] h1 { font-size:clamp(84px,8.8vw,156px); line-height:.9; }
+[data-design="night"] h1 i { display:block; color:#f8d69c; }
+[data-design="night"] .hero-intro { color:white; margin:26px 0 0; max-width:32ch; text-shadow:0 2px 6px #000; }
+[data-design="night"] .atlas-edge { background:var(--paper); box-shadow:inset 0 7px var(--paper),inset 0 8px #b69a62; }
+[data-design="night"] .atlas-edge svg { color:var(--rust); }
+[data-design="night"] .atlas-edge [fill="#faf6ed"] { fill:var(--paper); }
+[data-design="night"] :is(.finder-form,.port-panel,.interior-photos button,#mobile-menu,dialog:not(#gallery),#full-chart .trip-heading,.dialog-close) { background:var(--panel); }
+[data-design="night"] .finder-form { border:1px solid #bba27377; box-shadow:0 14px 36px #0003; }
+[data-design="night"] .finder :is(.field,.finder-title span), [data-design="night"] .sailings .eyebrow { color:var(--rust); }
+[data-design="night"] select { color-scheme:dark; appearance:auto; background:var(--panel); border-color:#75859a; padding-right:8px; }
+[data-design="night"] .button:not(.button-outline),
+[data-design="night"] :is(.c-choose,.sun-form button) { color:#0e2032; border-color:#e4bd7c; background:#e4bd7c; }
+[data-design="night"] :is(.button:not(.button-outline),.c-choose,.sun-form button):hover { background:#f6dbaa; color:#0e2032; }
+[data-design="night"] .button-outline { border-color:var(--rust); color:var(--ink); }
+[data-design="night"] .button-outline:hover { background:#e4bd7c; color:#0e2032; }
+[data-design="night"] .pass { --pine:var(--ink); --copper:var(--rust); --thread:var(--line); --sheet:var(--panel); }
+[data-design="night"] .pass-budget { background:var(--paper); border-color:var(--line); }
+[data-design="night"] :is(.pass-muted,.pass-stop p) { color:var(--muted); }
+[data-design="night"] .pass-calendar { background:#e4bd7c; color:#0e2032; }
+[data-design="night"] .pass-stepper button:hover:enabled { color:var(--paper); }
+[data-design="night"] .pass-banner::before { background:linear-gradient(90deg,#081a2cf5,#081a2c44),linear-gradient(transparent,#081a2c88); }
+[data-design="night"] .sun-form input::placeholder { color:#b0bdcb; }
+[data-design="night"] .destination button { outline-color:var(--rust); }
+[data-design="night"] :is(.stop-list button[aria-pressed=true],.interior-photos button[aria-pressed=true],.stop-list button:hover,.interior-tabs button:hover,#day-scenes button:hover,.days button:hover,#collection-tabs button:hover) { background:#2b4661; }
+[data-design="night"] .map-panel { --ink:#172d40; --muted:#384e67; --rust:#904622; }
+[data-design="night"] .cabins, [data-design="night"] .sunset {
+  --pine:#fff7e7; --bronze:#eac484; --linen:var(--paper); --seam:var(--line);
+}
+[data-design="night"] :is(.cabin-info,.sun-form) { background:var(--panel); }
+[data-design="night"] :is(.cabins select,.sun-form select,.sun-form input) { color-scheme:dark; background:#0e1e2f; color:var(--ink); border-color:#647688; }
+[data-design="night"] :is(.plan-foot,.cabin-head>p,.c-desc,.sun-form .r-privacy,.sun-form .r-note) { color:var(--muted); }
+[data-design="night"] .c-variant { color:#102537; }
+[data-design="night"] .c-zoom:hover { background:#2b4661; }
+[data-design="night"] .sun-form { border:1px solid #dfbf8677; }
+[data-design="night"] .horizon { color:var(--rust); }
+@media(max-width:800px) {
+  [data-design="night"] .hero-top { height:calc(355px + 44vw); }
+  [data-design="night"] .hero-copy { padding-top:98px; }
+  [data-design="night"] .hero-label { margin-bottom:14px; }
+  [data-design="night"] h1 { font-size:min(16vw,86px); }
+  [data-design="night"] .hero-intro { font-size:14px; margin-top:16px; }
+  [data-design="night"] .hero-photo-frame::after { background:linear-gradient(#0b1c2f 23%,#0b1c2fcc 51%,#0a1b301a 73%,#061627aa); }
+}
+
+/* Breeze. A separate masthead and a wide photographic spread. */
+[data-design="breeze"] {
+  --ink:#102947; --green:#075bc9; --green-deep:#0e325e; --rust:#005abe;
+  --line:#d3dfe9; --muted:#4e6479; --paper:#f0f7fd; --paper-light:white;
+  --serif:'Segoe UI',sans-serif;
+}
+[data-design="breeze"] body { background:white; }
+[data-design="breeze"] .brand img { filter:hue-rotate(70deg) saturate(3) brightness(1.6); }
+[data-design="breeze"] .masthead { position:relative; border:none; }
+[data-design="breeze"] .hero-top { width:var(--wrap); height:auto; background:white; overflow:visible; }
+[data-design="breeze"] .hero-copy {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center;
+  text-align:left; column-gap:32px; padding:clamp(20px,3vw,52px) 0;
+}
+[data-design="breeze"] .hero-label { grid-column:1/-1; justify-content:start; margin:0 0 8px; color:var(--green); }
+[data-design="breeze"] .hero-label::after { display:none; }
+[data-design="breeze"] h1 { font-size:clamp(64px,7.6vw,120px); font-weight:650; letter-spacing:-.08em; }
+[data-design="breeze"] h1 i { font-weight:400; font-style:normal; color:var(--green); }
+[data-design="breeze"] .hero-intro { max-width:24ch; margin:0 0 0 auto; color:var(--muted); text-shadow:none; line-height:1.45; }
+[data-design="breeze"] .hero-photo { position:relative; z-index:0; border-radius:28px; overflow:hidden; }
+[data-design="breeze"] .hero-photo-frame { height:clamp(310px,34vw,580px); }
+[data-design="breeze"] .hero-photo img { mask-image:none; object-position:50% 61%; height:100%; bottom:0; }
+[data-design="breeze"] .hero-photo-frame::after { background:linear-gradient(transparent 65%,#072d584f); }
+[data-design="breeze"] .atlas-edge { display:none; }
+[data-design="breeze"] .finder { width:min(80%,1060px); }
+[data-design="breeze"] .finder-form { background:white; box-shadow:0 12px 40px #06355720; }
+[data-design="breeze"] .finder :is(.field,.finder-title span) { color:var(--muted); }
+[data-design="breeze"] :is(.button,.pass-calendar,.cabins .c-choose,.cabins .c-zoom,.sun-form button) { border-radius:40px; }
+[data-design="breeze"] :is(.button:not(.button-outline),.cabins .c-choose,.sun-form button):hover { background:#084593; }
+[data-design="breeze"] :is(.finder-form,.destination button,.ship-gallery figure>a,.interior-stage,.cabin-info,.sun-form,dialog:not(#full-chart),.design-options button) { border-radius:20px; }
+[data-design="breeze"] :is(.cabin-info,.ship-gallery figure>a) { overflow:hidden; }
+[data-design="breeze"] :is(.destination button,.choices button)[aria-pressed=true] { outline-color:var(--green); background:var(--green); }
+[data-design="breeze"] :is(h2,h3,.destination strong,.cabin-copy h3,.sun-form h3) { font-family:var(--sans); font-weight:600; letter-spacing:-.055em; }
+[data-design="breeze"] .cabins, [data-design="breeze"] .sunset { --pine:#075bc9; --bronze:#075bc9; --linen:white; --seam:var(--line); }
+[data-design="breeze"] :is(.cabins,.sun-form) { color:var(--ink); }
+[data-design="breeze"] :is(.cabin-info,.map-panel,.port-panel,.pass-budget) { background:var(--paper); }
+[data-design="breeze"] :is(.sun-form,.pass) { background:white; }
+[data-design="breeze"] .pass { --pine:#0e325e; --copper:#075bc9; --sheet:white; --thread:var(--line); }
+[data-design="breeze"] :is(.cabins select,.sun-form select,.sun-form input,.filters select,.plan-window) { color:var(--ink); border-radius:12px; border-color:#acbfd3; background-color:white; }
+[data-design="breeze"] :is(.plan-foot,.cabin-head>p,.c-desc,.sun-form .r-privacy,.sun-form .r-note) { color:var(--muted); }
+[data-design="breeze"] .horizon { color:var(--green); }
+[data-design="breeze"] .horizon::before, [data-design="breeze"] .horizon::after { background:linear-gradient(90deg,transparent,#82b9ea); }
+@media(max-width:1000px) {
+  [data-design="breeze"] .finder { width:var(--wrap); margin-top:10px; }
+  [data-design="breeze"] .hero-photo figcaption { bottom:8px; }
+}
+@media(max-width:800px) {
+  [data-design="breeze"] .hero-copy { display:block; padding:20px 0 24px; }
+  [data-design="breeze"] .hero-label { justify-content:start; }
+  [data-design="breeze"] h1 { font-size:11.5vw; }
+  [data-design="breeze"] .hero-intro { margin:12px 0 0; max-width:36ch; }
+  [data-design="breeze"] .hero-photo-frame { height:51vw; }
+  [data-design="breeze"] .hero-photo { border-radius:16px; }
+  [data-design="breeze"] .hero-photo figcaption { font-size:11px; }
+}

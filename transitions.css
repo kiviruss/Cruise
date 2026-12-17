@@ -1,0 +1,261 @@
+/* Full-width photographs sit inside the same column as the route and ship controls. */
+main { overflow-x: clip; }
+.atlas { padding-bottom: 0; }
+#chart-home { margin-bottom: clamp(42px, 6vw, 88px); scroll-margin-top: 20px; }
+.stop-story, .deck-scene {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  background: var(--green-deep);
+  color: var(--paper-light);
+}
+.stop-story { margin-top: 0; scroll-margin-top: 0; }
+.stop-story::before { display: none; }
+.story-media { --story-gutter: max(6vw, (100vw - 1260px) / 2); }
+.story-media img { aspect-ratio: auto; height: clamp(490px, 68svh, 860px); }
+.story-media::after {
+  background: linear-gradient(to top, var(--green-deep), transparent 38%),
+              linear-gradient(var(--story-gradient, 75deg), #091d17eb, #091d1799 32%, transparent 76%);
+}
+.story-copy { bottom: 17%; }
+.story-copy h3 { font-size: clamp(46px, 5vw, 84px); }
+.story-credit, .story-actions { width: var(--wrap); margin-inline: auto; }
+.story-credit { color: #c9d2c7; padding-top: 16px; }
+.story-actions { border-bottom: 1px solid #ffffff36; padding-bottom: 32px; }
+.story-actions .text-link, .evening .text-link { color: inherit; border-color: #daa672; }
+.story-actions .text-link:hover, .evening .text-link:hover { color: #ffdbaf; }
+#sailings { padding-block: clamp(56px, 6vw, 90px); }
+.onboard { padding-top: 0; }
+.evening {
+  isolation: isolate;
+  position: relative;
+  min-height: clamp(420px, 41vw, 840px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+.porthole, .porthole img, .porthole::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.porthole {
+  z-index: -1;
+  isolation: isolate;
+}
+.porthole::after {
+  content: '';
+  background: linear-gradient(180deg,var(--green-deep), transparent 15%),
+              linear-gradient(90deg, transparent 30%, #0a201bd1 64%, #071d19d9);
+}
+.evening-copy { margin-left: 54%; padding: 48px 4vw 32px 0; }
+.evening-copy .eyebrow { color: #ffdfb6; }
+.evening h2 { font-size: clamp(52px, 6.1vw, 110px); margin: 20px 0 34px; }
+.evening h2 i { display: block; font-size: .91em; }
+.ship-portraits { padding-top: clamp(44px, 6vw, 92px); border: none; }
+.evening .eyebrow, .section-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.evening .eyebrow::before, .section-heading .eyebrow::before {
+  content: '';
+  height: 1px;
+  width: 48px;
+  background: currentColor;
+  transform-origin: left;
+}
+.interior-stage .dissolve, .story-media .dissolve {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: none;
+}
+#gallery .dissolve { position: absolute; inset: 14px 14px auto; width: calc(100% - 28px); pointer-events: none; }
+#gallery form { z-index: 2; }
+#ship-interiors-title { scroll-margin-top: 24px; }
+@media (max-width: 800px) {
+  .story-media img { height: auto; aspect-ratio: 1.55; }
+  .story-copy { bottom: auto; padding: 26px max(22px, 5vw) 6px; }
+  .story-copy p:last-child { max-width: 48ch; }
+  .story-copy h3 { font-size: clamp(36px, 8.5vw, 56px); }
+  .evening { min-height: clamp(490px, 73svh, 660px); align-items: end; }
+  .evening img { object-position: 34% center; }
+  .porthole::after {
+    background: linear-gradient(to bottom, var(--green-deep),transparent 10%, transparent 29%, #0c201dbd 65%, #0a241fec);
+  }
+  .evening-copy { margin: 0; padding: 35px max(22px, 6vw) 45px; }
+  .evening h2 { font-size: clamp(42px, 11vw, 68px); margin: 12px 0 24px; }
+}
+
+.atlas-edge { display: none; }
+
+/* The scrolling viewport is the clock. The text remains visible at anchor destinations. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes veil {
+    from { opacity: 0; clip-path: inset(0 0 98%); translate: 0 .24em; }
+    to { opacity: 1; clip-path: inset(-15% -3%); translate: 0 0; }
+  }
+  .hero-copy h1 { animation: veil 1.15s cubic-bezier(.15,.7,.21,1) .06s backwards; }
+  .hero-copy h1 i { display: inline-block; animation: veil 1.2s cubic-bezier(.15,.7,.21,1) .21s backwards; }
+  .interior-thumb img { transition: transform .6s var(--motion-ease); }
+  .interior-photos button:hover img { transform: scale(1.055); }
+  @supports (animation-timeline: view()) {
+    .hero-top { view-timeline-name: --depart; }
+    /* The ship holds its position while the curved edge of the atlas rises. */
+    .hero-photo-frame {
+      animation: departure linear both;
+      animation-timeline: --depart;
+      animation-range: exit 0% exit 100%;
+      transform-origin: 50% 62%;
+    }
+    .hero-copy {
+      animation: recede linear both;
+      animation-timeline: --depart;
+      animation-range: exit 0% exit 38%;
+    }
+    @keyframes departure {
+      from { transform: none; }
+      to { transform: translateY(var(--hold, 31%)) scale(1.29); }
+    }
+    @keyframes recede { to { translate: 0 -18%; opacity: 0; } }
+    .atlas-edge {
+      --rise: clamp(72px, 8vw, 122px);
+      display: grid;
+      justify-items: center;
+      position: absolute;
+      inset: 100% -12% auto;
+      height: calc(var(--rise) + 60px);
+      background: #faf6ed;
+      border-radius: 50% 50% 0 0 / var(--rise) var(--rise) 0 0;
+      box-shadow: inset 0 7px #faf6ed, inset 0 8px #b69a62;
+      animation: turn-page ease-in-out both;
+      animation-timeline: --depart;
+      animation-range: exit 0% exit 44%;
+    }
+    .hero-top:has(:focus-visible) .atlas-edge { visibility: hidden; }
+    .atlas-edge svg {
+      width: clamp(38px, 4vw, 64px);
+      margin-top: 21px;
+      color: #966c34;
+      animation: compass ease-out both;
+      animation-timeline: --depart;
+      animation-range: exit 13% exit 65%;
+    }
+    @keyframes turn-page { to { transform: translateY(calc(-1 * var(--rise) - 48px)); } }
+    @keyframes compass { from { rotate: -76deg; } to { rotate: 12deg; } }
+    @media (max-width: 800px) {
+      .hero-top { --hold: -14%; }
+      .atlas-edge { --rise: 64px; animation-range: exit 6% exit 56%; }
+      .atlas-edge svg { margin-top: 16px; }
+    }
+
+    .story-media { view-timeline-name: --shore; }
+    .story-media img:not(.dissolve) {
+      animation: approach linear both;
+      animation-timeline: --shore;
+      animation-range: entry 0% exit 100%;
+    }
+    .story-media {
+      animation: widen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 72%;
+    }
+    @keyframes widen {
+      from { clip-path: inset(0 8%); opacity: .52; }
+      to { clip-path: inset(0); opacity: 1; }
+    }
+    @keyframes approach {
+      from { transform: scale(1.16) translateY(-5%); }
+      to { transform: scale(1.13) translateY(5%); }
+    }
+    /* One uninterrupted scroll drives both the brass rim and the opening. */
+    .deck-scene {
+      --scene-height: clamp(490px, 80svh, 960px);
+      view-timeline-name: --deck;
+      height: calc(var(--scene-height) + 32svh);
+    }
+    .evening {
+      --cx: 32%;
+      --cy: 39%;
+      --radius: min(16vw, 28svh, 344px);
+      --open: max(86vw, 100svh);
+      position: sticky;
+      top: max(0px, (100svh - var(--scene-height)) / 2);
+      height: var(--scene-height);
+      min-height: 0;
+      background: radial-gradient(ellipse at 32% 50%, #254e3e, transparent 68%);
+    }
+    .porthole::before {
+      content: '';
+      position: absolute;
+      inset: 78% 0 0;
+      background: linear-gradient(transparent, var(--green-deep));
+      z-index: 1;
+      pointer-events: none;
+    }
+    .porthole {
+      animation: open-window cubic-bezier(.45,0,.24,1) both;
+      animation-timeline: --deck;
+      animation-range: cover 35% cover 59%;
+    }
+    .porthole img {
+      object-position: 40% top;
+      transform-origin: 50% 0;
+      animation: through-window ease-in-out both;
+      animation-timeline: --deck;
+      animation-range: cover 33% cover 59%;
+    }
+    .evening::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      top: var(--cy);
+      left: var(--cx);
+      translate: -50% -50%;
+      width: calc(2 * var(--radius) + 18px);
+      aspect-ratio: 1;
+      border: 1px solid #dcbf89;
+      box-shadow: inset 0 0 0 6px var(--green-deep), inset 0 0 0 9px #caa871;
+      border-radius: 50%;
+      animation: brass ease-in both;
+      animation-timeline: --deck;
+      animation-range: cover 33% cover 39%;
+    }
+    .evening-copy {
+      animation: emerge ease-out both;
+      animation-timeline: --deck;
+      animation-range: cover 10% cover 32%;
+    }
+    @keyframes open-window {
+      from { clip-path: circle(var(--radius) at var(--cx) var(--cy)); }
+      to { clip-path: circle(var(--open) at var(--cx) var(--cy)); }
+    }
+    @keyframes brass { to { opacity: 0; scale: 1.12; } }
+    @keyframes through-window {
+      from { transform: translateX(-3%) scale(1.065); }
+      to { transform: scale(1.145); }
+    }
+    @keyframes emerge { from { opacity: 0; translate: 0 38px; } to { opacity: 1; translate: 0 0; } }
+    @media (max-width: 800px) {
+      .evening {
+        --cx: 50%;
+        --cy: 27%;
+        --radius: min(34vw, 18svh, 190px);
+      }
+      .porthole img { object-position: 32% top; }
+      .evening-copy { padding-bottom: 7svh; }
+    }
+    @media (min-width: 801px) and (max-aspect-ratio: 5/4) {
+      .evening { --cy: 30%; }
+      .porthole img { object-position: 38% top; }
+    }
+    @media (max-height: 540px), (min-aspect-ratio: 22/9) {
+      .deck-scene { height: auto; }
+      .evening { position: relative; top: auto; }
+      .evening::after { display: none; }
+      .porthole, .porthole img, .evening-copy { animation: none; }
+    }
+  }
+}

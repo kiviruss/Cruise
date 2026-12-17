@@ -1,0 +1,153 @@
+/* Золотой час. The scene picker, map and booking controls are shared with the other editions. */
+.golden-source, .golden-ornament { display:none; }
+[data-design="golden"] {
+  --ink:#38271e; --green:#723728; --green-deep:#34221b;
+  --spot:#ffda93; --paper:#f8f2e7; --paper-light:#fffaf0; --line:#d5bfa2;
+  --rust:#874329; --muted:#715c4c;
+}
+[data-design="golden"] body { background:var(--paper); }
+[data-design="golden"] .brand img { filter:sepia(1) brightness(1.3); }
+[data-design="golden"] .masthead .design-toggle { border-color:#ffebc568; }
+[data-design="golden"] :is(.hero-photo,.atlas-edge) { display:none; }
+[data-design="golden"] .button:hover { background:#4d241c; color:white; }
+[data-design="golden"] :is(.masthead .button-small,.cinema-trips,.sailings .button-outline:hover) {
+  color:var(--green-deep); background:var(--spot); border-color:transparent;
+}
+[data-design="golden"] :is(.masthead .button-small,.cinema-trips):hover { background:#ffedc5; }
+[data-design="golden"] .hero-top { height:auto; background:#392419; }
+[data-design="golden"] .hero-top::before, [data-design="golden"] .hero-top::after {
+  content:''; position:absolute; inset:0; z-index:-1;
+}
+[data-design="golden"] .hero-top::before { background:url('assets/cabins/sunset.webp') center 53%/cover; }
+[data-design="golden"] .hero-top::after {
+  background:linear-gradient(180deg,#1d1310ce,transparent 36%,transparent 55%,#21130ff5),
+    linear-gradient(90deg,#231815c7 0%,#321a128c 33%,#59352015 57%,#281a1494),#572d101a;
+}
+[data-design="golden"] .cinema-cover {
+  --portrait:clamp(314px,min(33vw,47svh),515px);
+  display:grid; width:var(--wrap); margin:auto;
+  min-height:clamp(680px,97svh,1060px);
+  padding:clamp(115px,14svh,155px) 0 24px;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
+  grid-template-rows:1fr auto; align-items:center;
+  gap:clamp(32px,5vh,72px) 4%; color:var(--paper-light);
+}
+[data-design="golden"] .cinema-frame, .golden-ornament {
+  position:relative; grid-area:1/2; width:var(--portrait); height:auto;
+  aspect-ratio: .83; justify-self:center; z-index:0;
+}
+[data-design="golden"] .cinema-frame {
+  overflow:hidden; border-radius:50% 50% 0 0 / 42% 42% 0 0;
+  box-shadow:0 12px 48px #27161070,0 0 0 1px #ffe4ab;
+}
+[data-design="golden"] .cinema-frame::after {
+  inset:8px; width:auto; height:auto; border:1px solid #ffebc399; border-radius:inherit; background:none;
+}
+[data-design="golden"] .golden-ornament { display:block; pointer-events:none; }
+.golden-ornament svg {
+  position:absolute; width:26%; left:0; bottom:14%; translate:-49% 0;
+  color:#ffe2a2; background:#573624; border-radius:50%; border:1px solid #ffdf97;
+}
+[data-design="golden"] .cinema-copy { width:auto; grid-area:1/1; margin:0; padding-left:3vw; }
+[data-design="golden"] .cinema-kicker { display:flex; align-items:center; gap:15px; }
+[data-design="golden"] .cinema-kicker::before { content:''; width:48px; height:1px; background:currentColor; }
+[data-design="golden"] .cinema-title {
+  font-size:clamp(56px,6.45vw,103px); margin-block:24px;
+  line-height:1; text-shadow:0 3px 25px #32180470;
+}
+[data-design="golden"] .cinema-title:has(span) { font-size:clamp(88px,8.5vw,150px); line-height:.87; }
+[data-design="golden"] .cinema-title span { display:block; padding-left:.47em; font-style:italic; color:var(--spot); }
+[data-design="golden"] .cinema-note { max-width:32ch; font:italic clamp(20px,1.7vw,29px)/1.3 var(--serif); }
+[data-design="golden"] .cinema-map { border-color:var(--spot); }
+[data-design="golden"] .cinema-rail {
+  grid-area:2/1/3/-1; width:auto; position:static; display:grid;
+  grid-template-columns:1fr 1fr; align-items:center; gap:0 10px;
+}
+[data-design="golden"] .cinema-scenes { grid-column:1/-1; }
+[data-design="golden"] .cinema-scenes button { font:400 clamp(18px,1.5vw,25px)/1.35 var(--serif); letter-spacing:-.02em; }
+[data-design="golden"] .cinema-scenes small { color:var(--spot); }
+[data-design="golden"] .cinema-scenes button:is(:hover,[aria-pressed=true]) { box-shadow:inset 0 1px var(--spot); }
+[data-design="golden"] .golden-source { display:block; }
+[data-design="golden"] :is(.golden-source,.cinema-credit,.cinema-credit .credits) {
+  color:#e7d8c6; font-size:11px; text-underline-offset:3px;
+}
+[data-design="golden"] .finder { margin:0 auto; width:var(--wrap); }
+[data-design="golden"] .finder-form { background:none; box-shadow:none; padding:32px 0; border-bottom:3px double var(--line); }
+[data-design="golden"] .section-heading .eyebrow { letter-spacing:.24em; }
+[data-design="golden"] .destination button {
+  height:clamp(278px,26vw,435px); padding:0 7% 26px; align-items:center; text-align:center;
+  border-radius:50% 50% 0 0 / 43% 43% 0 0; background:#38271e;
+}
+[data-design="golden"] .destination button::before { background:linear-gradient(#2c180f47,transparent 26%,#221512ee); }
+[data-design="golden"] .destination button small { left:0; right:0; top:10%; }
+[data-design="golden"] .destination button[aria-pressed=true]::after { inset:auto 0 0; width:100%; height:5px; background:#f6cb80; border-radius:0; content:''; }
+[data-design="golden"] .destination .credits { text-align:center; }
+[data-design="golden"] .sailings { background:#34241d; }
+[data-design="golden"] .sailings :is(.filters,.sailing-list,.sailing-row) { border-color:#8a715d; }
+[data-design="golden"] .sailing-date { color:var(--spot); font-style:italic; }
+[data-design="golden"] .sailings :is(.sailing-nights,.sailing-price-basis,.sailing-vessel,.result-count,.section-heading>p) { color:#e9dfd0; }
+[data-design="golden"] .sailings .button-outline { border-color:#d6b17b; }
+[data-design="golden"] .cabins, [data-design="golden"] .sunset, [data-design="golden"] .pass {
+  --pine:var(--green); --linen:var(--paper); --bronze:var(--rust); --seam:var(--line);
+}
+[data-design="golden"] .cabin-info { background:#f0e2d0; }
+[data-design="golden"] :is(.cabins select,.sun-form,.sun-form select,.sun-form input,.cabin-copy .c-desc) { color:var(--ink); }
+[data-design="golden"] :is(.c-choose,.c-zoom,.sun-form button):hover { background:#4d241c; }
+[data-design="golden"] .sun-form { outline:1px solid var(--line); outline-offset:-9px; }
+[data-design="golden"] .sun-intro i { color:var(--spot); }
+@media(min-width:1001px) {
+  [data-design="golden"] .sailing-row {
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    gap:10px; padding-block:28px;
+  }
+  [data-design="golden"] .cabin-info { grid-template-columns:1.55fr 1fr; }
+  [data-design="golden"] .cabin-photo { min-height:390px; }
+}
+@media(min-width:801px) and (max-width:1070px) {
+  [data-design="golden"] .cinema-title { font-size:5.7vw; }
+  [data-design="golden"] .cinema-copy { padding-left:0; }
+  [data-design="golden"] .cinema-actions { gap:16px; }
+  [data-design="golden"] .cinema-trips { padding-inline:14px; }
+  [data-design="golden"] .cinema-scenes button { font-size:16px; }
+  [data-design="golden"] .cinema-scenes small { display:none; }
+  [data-design="golden"] .destination button { padding:0 4% 24px; }
+  [data-design="golden"] .destination span { font-size:12px; }
+}
+@media(max-width:800px) {
+  [data-design="golden"] .cinema-cover {
+    --portrait:clamp(154px,min(54vw,29svh),250px);
+    grid-template-columns:1fr; grid-template-rows:auto auto auto;
+    gap:18px; padding:86px 0 20px; min-height:0;
+  }
+  [data-design="golden"] .cinema-frame, .golden-ornament { grid-area:1/1; }
+  [data-design="golden"] .cinema-copy { grid-area:2/1; padding:0; text-align:center; }
+  [data-design="golden"] .cinema-title, [data-design="golden"] .cinema-title:has(span) {
+    font-size:clamp(36px,10.6vw,68px); line-height:1; margin:12px 0;
+  }
+  [data-design="golden"] .cinema-title:has(span) { font-size:clamp(43px,12.5vw,70px); }
+  [data-design="golden"] .cinema-title span { display:inline; padding:0; }
+  [data-design="golden"] .cinema-kicker { font-size:10px; justify-content:center; }
+  [data-design="golden"] .cinema-kicker::after { content:''; width:48px; height:1px; background:currentColor; }
+  [data-design="golden"] .cinema-note { font-size:18px; margin:auto; }
+  [data-design="golden"] .cinema-actions { margin-top:16px; justify-content:center; }
+  [data-design="golden"] .cinema-rail { grid-area:3/1; display:block; }
+  [data-design="golden"] .cinema-scenes button { font-size:16px; padding:10px 0; }
+  [data-design="golden"] .cinema-credit { margin-top:4px; }
+  [data-design="golden"] .hero-top::after { background:linear-gradient(#241912c2,transparent 24%,#29180fe0 54%,#25150ff5); }
+  [data-design="golden"] .finder-form { padding:24px 0; }
+}
+@media(max-width:480px) {
+  [data-design="golden"] .destination button { height:235px; padding:0 3% 18px; }
+  [data-design="golden"] .destination strong { font-size:18px; overflow-wrap:anywhere; }
+  [data-design="golden"] .destination span { font-size:11px; }
+}
+@media(max-width:360px) {
+  [data-design="golden"] .cinema-kicker::before, [data-design="golden"] .cinema-kicker::after { width:25px; }
+  [data-design="golden"] .cinema-scenes button { font-size:14px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-design="golden"] .hero-top::before { animation:golden-drift 23s ease-in-out alternate infinite; }
+  [data-design="golden"] .golden-ornament svg { animation:compass-arrival 1.6s var(--motion-ease) backwards; }
+  @keyframes golden-drift { to { transform:scale(1.07); } }
+  @keyframes compass-arrival { from { transform:rotate(-60deg); opacity:0; } to { transform:rotate(0); opacity:1; } }
+}

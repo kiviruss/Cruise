@@ -49,6 +49,86 @@ const shipInteriors = {
   }
 };
 
+const onboard = {
+  pushkin: {
+    passengers: 186, length: '110,1', feature: 'Ресторан «Нева», открытая палуба',
+    scenes: [4, 0, 6, 7],
+    views: [
+      ['Каюта', 'Кровать у стены с растительным рисунком',1296,972],
+      ['Две кровати', 'Каюта с двумя кроватями и красными покрывалами',1296,972],
+      ['Библиотека','Книги и кресла у окна',1600,617],
+      ['Ужин','Рыба с овощами и соусом',1460,630]
+    ]
+  },
+  rostropovich: {
+    passengers: 196, length: '135,7', feature: 'Панорамный салон, каюты с балконом',
+    scenes: [5, 6, 0, 7],
+    views: [
+      ['Каюта','Кровать с синим покрывалом и деревянное изголовье',1280,853],
+      ['Балкон','Два кресла на балконе с видом на реку',1080,805],
+      ['Кухня','Повар завершает сервировку блюда',1460,630],
+      ['Вечер у причала','Теплоход в огнях у набережной',1600,617]
+    ]
+  },
+  korotkov: {
+    passengers: 218, length: '125', feature: 'Салон с роялем, бар',
+    scenes: [6, 4, 1, 7],
+    views: [
+      ['Гостиная','Диван и столик рядом со спальней',1152,768],
+      ['Две кровати','Светлая каюта с двумя кроватями у окна',1152,768],
+      ['Завтрак','Гость с чашкой за завтраком',1460,630],
+      ['На палубе','Вечер на открытой палубе',1533,591]
+    ]
+  },
+  mustai: {
+    passengers: 309, length: '141', feature: 'Панорамный салон, спа',
+    scenes: [4, 2, 6, 7],
+    views: [
+      ['Спальня','Двуспальная кровать в каюте с отделкой из дерева',1500,1000],
+      ['Две кровати','Каюта в светлых тонах с раздельными кроватями',1500,1000],
+      ['Библиотека','Светлые кресла и книжные полки с подсветкой',1600,617],
+      ['Десерты','Десерты с ягодами в стаканчиках',1460,630]
+    ]
+  }
+};
+for (const [id, info] of Object.entries(onboard)) {
+  info.source = 'https://vodohod.com/ships/' + (id === 'mustai' ? 'mustai-karim' : id) + '/';
+  info.views.forEach(([label, alt, width, height], i) => {
+    shipInteriors[id].photos.push({file: id+'-view'+i, label, alt, width, height});
+  });
+}
+
+const sceneBar = document.querySelector('#day-scenes');
+const sceneText = document.querySelector('#scene-text');
+const gallery = document.querySelector('#gallery');
+const stage = document.querySelector('#interior-stage');
+const times = ['Утро','День','После обеда','Вечер'];
+const captions = {
+  pushkin: ['Первые лучи в каюте','Свежий ветер на палубе','Час с книгой у окна','Ужин в ресторане'],
+  rostropovich: ['Выйти на балкон','Последний штрих перед подачей','Мимо окон плывут берега','У причала зажигаются огни'],
+  korotkov: ['Завтрак на реке','Отдых в каюте','У рояля в салоне','Последний свет на воде'],
+  mustai: ['Проснуться на борту','Обед у панорамных окон','Выбрать книгу в библиотеке','Оставить место для десерта']
+};
+let photoIndex = 0;
+sceneBar.innerHTML = times.map((time,i) => '<button data-time="'+i+'">'+time+'</button>').join('');
+sceneBar.onclick = event => {
+  if (event.target.matches('button')) showInteriorPhoto(onboard[activeInteriorShip].scenes[event.target.dataset.time],true);
+};
+const enlarge = document.createElement('button');
+enlarge.textContent = 'Увеличить ⤢';
+enlarge.className = 'enlarge';
+stage.append(enlarge);
+stage.onclick = () => gallery.showModal();
+function stepPhoto(delta) {
+  const count = shipInteriors[activeInteriorShip].photos.length;
+  showInteriorPhoto((photoIndex+delta+count)%count,true);
+}
+gallery.querySelector('.trip-controls button:first-child').onclick = () => stepPhoto(-1);
+gallery.querySelector('.trip-controls button:last-child').onclick = () => stepPhoto(1);
+gallery.onkeydown = event => {
+  if (event.key === 'ArrowRight') stepPhoto(1);
+  if (event.key === 'ArrowLeft') stepPhoto(-1);
+};
 const interiorTabList = document.querySelector('#interior-tabs');
 const interiorTabs = [...interiorTabList.querySelectorAll('[data-interior-ship]')];
 const interiorPanel = document.querySelector('#interior-panel');
@@ -67,16 +147,27 @@ let activeInteriorShip;
 function showInteriorPhoto(index, animate = false) {
   const { file, label, alt, width = 1760, height = 678 } = shipInteriors[activeInteriorShip].photos[index];
   const path = `assets/interiors/${file}`;
-  interiorPhoto.alt = alt;
-  interiorPhoto.width = width;
-  interiorPhoto.height = height;
-  interiorPhoto.srcset = `${path}-thumb.webp 400w, ${path}.webp ${width}w`;
-  interiorPhoto.src = `${path}.webp`;
+  photoIndex = index;
+  const scene = onboard[activeInteriorShip].scenes.indexOf(index);
+  for (const button of sceneBar.children) button.setAttribute('aria-pressed', Number(button.dataset.time) === scene);
+  sceneText.textContent = scene < 0 ? label : captions[activeInteriorShip][scene];
+  stage.dataset.scene = scene;
+  const full = gallery.querySelector('img');
+  changePhoto(full, () => { full.src = path + '.webp'; });
+  full.alt = alt;
+  gallery.querySelector('span').textContent = cruiseShips[activeInteriorShip] + ' · ' + label + ' · ' + (index+1) + ' / ' + shipInteriors[activeInteriorShip].photos.length;
+  changePhoto(interiorPhoto, () => {
+    interiorPhoto.alt = alt;
+    interiorPhoto.width = width;
+    interiorPhoto.height = height;
+    interiorPhoto.srcset = `${path}-thumb.webp 400w, ${path}.webp ${width}w`;
+    interiorPhoto.src = `${path}.webp`;
+  });
   interiorPhotoCaption.textContent = label;
   interiorPhotos.querySelectorAll('button').forEach((button, photoIndex) => {
     button.setAttribute('aria-pressed', String(index === photoIndex));
   });
-  if (animate) revealAtlasPhoto(interiorPhoto);
+  if (animate) revealAtlasElement(sceneText, { offset: 8, duration: 540 });
 }
 
 function selectInteriorShip(ship) {
@@ -100,7 +191,8 @@ function selectInteriorShip(ship) {
     <span class="interior-thumb"><img src="assets/interiors/${file}-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="interior-thumb-caption">${label}</span>
   </button>`).join('');
   interiorPanel.hidden = false;
-  showInteriorPhoto(0, animate);
+  showInteriorPhoto(onboard[ship].scenes[0], animate);
+  document.querySelector('.photo-source').innerHTML = 'Фото и характеристики · <a target="_blank" rel="noopener" href="'+onboard[ship].source+'">ВодоходЪ ↗</a>. Интерьеры зависят от категории каюты.';
   if (animate) revealAtlasElement(interiorDescription, { duration: 460, offset: 10, opacity: .56 });
 }
 

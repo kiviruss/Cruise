@@ -1,0 +1,150 @@
+.cabins,.sunset { --pine:#183b30; --linen:#faf6ed; --bronze:#914226; --seam:#d3ccb9; color:var(--pine); font:16px/1.5 'Segoe UI',sans-serif; text-align:left; }
+.cabins *, .sunset * { box-sizing:border-box; }
+.cabins :is(p,h2,h3),.sunset :is(p,h2,h3) { margin:0; }
+.cabins h2,.sunset h2,.cabin-info h3,.sunset h3 { font:400 clamp(40px,5vw,76px)/1.04 Georgia,serif; letter-spacing:-.05em; }
+.cabins .log-label,.sunset .log-label { color:var(--bronze); font:650 12px/1.4 'Segoe UI',sans-serif; letter-spacing:.17em; text-transform:uppercase; margin-bottom:12px; }
+.cabins :is(button,select), .sunset :is(select,button) { cursor:pointer; }
+.cabins :focus-visible,.sunset :focus-visible { outline:2px solid #a7482a; outline-offset:2px; }
+.cabins label,.sun-form label { display:grid; min-width:0; gap:5px; font-size:14px; font-weight:600; }
+.cabins select,.sun-form :is(input,select) { width:100%; min-width:0; min-height:46px; border:1px solid #bcb59f; border-radius:2px; appearance:auto; background:#fffdf7; color:#1e3a30; font:400 15px/1.35 'Segoe UI',sans-serif; padding:9px 10px; text-overflow:ellipsis; }
+.cabins .c-choose,.sun-form button,.cabins .c-zoom { display:inline-flex; align-items:center; justify-content:center; border-radius:2px; min-height:46px; border:1px solid var(--pine); padding:11px 20px; font:600 15px/1.35 'Segoe UI',sans-serif; background:var(--pine); color:#fff9eb; transition:background .25s; }
+.cabins .c-choose:hover,.sun-form button:hover,.cabins .c-zoom:hover { background:#35634e; color:white; }
+.cabins { background:var(--linen); padding-top:clamp(54px,7vw,100px); border-top:1px solid var(--seam); scroll-margin-top:12px; }
+.cabin-head { display:flex; justify-content:space-between; align-items:end; gap:16px; }
+.cabin-head>p { max-width:38ch; color:#596255; }
+.cabin-controls { margin:30px 0 15px; display:grid; grid-template-columns:1.13fr .78fr 1.38fr auto; align-items:end; gap:14px; }
+.cabins .c-zoom { background:none; color:var(--pine); }
+.plan-window { background:white; padding:6px; border:1px solid var(--seam); overflow-x:auto; scrollbar-color:#a88f65 #e9e3d7; }
+.plan-strip { width:100%; min-width:1080px; position:relative; overflow:hidden; }
+.plan-strip.zoomed { min-width:2100px; }
+.plan-strip img { width:100%; max-width:none; position:absolute; left:0; pointer-events:none; }
+.plan-strip button { position:absolute; background:none; border:none; margin:0; padding:0; }
+.plan-strip button:hover { background:#ffe5a355; box-shadow:inset 0 0 0 2px var(--pine); }
+.plan-strip button[aria-pressed=true] { background:#ffbe4a61; z-index:1; outline:3px solid #aa391d; outline-offset:-1px; box-shadow:0 0 0 4px white,0 0 0 5px #b88d4b; }
+.plan-strip button[aria-pressed=true]:focus-visible { outline-color:#074f4f; }
+.plan-foot { display:flex; flex-wrap:wrap; gap:4px 20px; justify-content:space-between; color:#596255; font-size:13px; padding:10px 0 20px; }
+.plan-foot a,.sun-intro a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.cabin-info { display:grid; grid-template-columns:1.08fr 1fr; background:#efe8d8; }
+.cabin-photo { position:relative; min-height:310px; background:#c5bba6; }
+.cabin-photo img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+.cabin-photo span { position:absolute; left:16px; bottom:16px; font-size:13px; background:#102f28df; color:white; padding:6px 12px; }
+.c-variant { position:absolute; right:12px; top:12px; border:1px solid #fff9eb; color:var(--pine); background:#fffdf7; font:600 14px/1.35 'Segoe UI',sans-serif; padding:12px; }
+.c-variant:hover { background:#efe8d8; }
+.cabin-copy { padding:clamp(24px,3vw,48px); align-self:center; }
+.cabin-copy h3 { font-size:clamp(30px,3.55vw,52px); }
+.cabin-copy .c-facts { margin:14px 0 8px; font-weight:600; font-variant-numeric:tabular-nums; }
+.cabin-copy .c-desc { color:#485747; }
+.cabin-copy .c-choose { margin-top:22px; }
+.c-confirm:not(:empty) { padding-top:10px; }
+@media(max-width:950px){
+  .cabin-controls { grid-template-columns:1fr 1fr; }
+  .cabin-head { flex-direction:column; align-items:start; }
+  .cabin-head>p { max-width:60ch; }
+}
+@media(max-width:720px){
+  .cabin-info { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+  .cabins select { font-size:16px; }
+  .cabin-photo { min-height:0; aspect-ratio:1.6; }
+  .cabin-controls { gap:12px; margin-top:18px; }
+  .cabin-controls label:first-child,.cabin-controls .c-zoom { grid-column:1/-1; }
+  .cabins .c-zoom { min-height:38px; padding:6px 10px; }
+  .cabin-copy { padding:22px 18px; }
+  .c-choose { width:100%; }
+}
+.sunset { position:relative; isolation:isolate; overflow:hidden; background:#23382e; color:#fff9e9; }
+.sun-photo,.sunset::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:46% 52%; z-index:-2; }
+.sunset::before { content:''; z-index:-1; background:linear-gradient(90deg,#0e201f87,transparent 70%),linear-gradient(0deg,#0e241fe6,transparent 60%); }
+.sun-grid { width:min(100% - 112px,1328px); margin:auto; min-height:86svh; display:grid; grid-template-columns:1.16fr 1fr; gap:6vw; align-items:center; padding-block:clamp(48px,6vw,90px); }
+.sun-intro { align-self:end; padding:48px 0; }
+.sun-intro .log-label { color:#ffe4ad; }
+.sun-intro h2 { font-size:clamp(62px,7.3vw,116px); color:inherit; }
+.sun-intro i { display:block; }
+.sun-intro h2+p { font-size:clamp(16px,1.4vw,20px); max-width:36ch; margin:22px 0; }
+.sun-intro a { font-size:12px; }
+.sun-form { background:#fffcf2; color:var(--pine); padding:clamp(24px,3vw,48px); box-shadow:0 20px 70px #17140944; min-width:0; }
+.sun-form h3 { font-size:clamp(34px,3.45vw,55px); margin-bottom:22px; }
+.sun-fields { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(88px,1fr); gap:12px; }
+.sun-form label { margin-bottom:12px; }
+.sun-form button { width:100%; margin-top:8px; min-height:52px; }
+.sun-form :is(.r-privacy,.r-note) { font-size:13px; color:#556052; }
+.sun-form .r-note { margin:0 0 15px; }
+.sun-form .r-privacy,.sun-form .r-status:not(:empty) { margin-top:12px; }
+.sun-form .r-status { font-weight:600; }
+@media(max-width:1000px){.sun-grid { width:calc(100% - 64px); gap:30px; grid-template-columns:1fr 1.2fr; }}
+@media(max-width:800px){
+ .sun-grid { width:min(100% - 36px,540px); display:block; padding:140px 0 36px; }
+ .sun-intro { padding:0 0 28px; }
+ .sun-intro h2 { font-size:clamp(52px,12vw,80px); }
+ .sunset .sun-photo { height:610px; object-position:45% 45%; }
+ .sunset::before { background:linear-gradient(0deg,#23382e 0%,transparent 42%),linear-gradient(90deg,#0e201fb0,transparent 105%); height:612px; }
+ .sun-intro { text-shadow:0 1px 5px #0e201faa; }
+ .sun-form { padding:24px 18px; }
+ .sun-form :is(input,select) { font-size:16px; }
+}
+.interior-links { grid-area:sailings; display:flex; flex-wrap:wrap; gap:10px; }
+.cabin-shortcut { margin-top:10px; }
+.footer-inner nav { flex-wrap:wrap; gap:12px clamp(16px,3vw,40px); }
+.footer-inner nav a { white-space:nowrap; }
+@media(max-width:800px) {
+  .masthead #mobile-menu { max-height:calc(100dvh - 90px); overflow-y:auto; }
+}
+.horizon { display:flex; align-items:center; justify-content:center; gap:18px; color:#a17a40; padding:clamp(28px,3.8vw,64px) 0; }
+.horizon::before,.horizon::after { content:''; width:min(24vw,300px); height:1px; background:linear-gradient(90deg,transparent,#b6945c); }
+.horizon::after { transform:scaleX(-1); }
+
+@media (prefers-reduced-motion:no-preference) {
+  /* Scrolling reveals the water first. The whole scene is open before the anchor. */
+  @supports (animation-timeline:view()) {
+    .sunset { view-timeline-name:--last-light; }
+    html:not(.opening-sunset) .sunset:not(:has(:focus-visible)) {
+      animation: river-frame ease-in-out both;
+      animation-timeline: --last-light;
+      animation-range: entry 0% entry 68%;
+    }
+    html:not(.opening-sunset) .sun-photo {
+      animation: river-view linear both;
+      animation-timeline: --last-light;
+      animation-range: entry 0% entry 100%;
+    }
+    html:not(.opening-sunset) .sunset:not(:has(:focus-visible)) :is(.sun-intro,.sun-form):not(:focus-within) {
+      animation: scroll-invitation ease-out both;
+      animation-timeline: --last-light;
+      animation-range: entry 36% entry 86%;
+    }
+    @media(max-width:800px) {
+      html:not(.opening-sunset) .sun-photo { animation-range: entry 0% entry min(100%, 600px); }
+      html:not(.opening-sunset) .sunset:not(:has(:focus-visible)) .sun-intro:not(:focus-within) {
+        animation-range: entry 40% entry 66%;
+      }
+    }
+    @keyframes river-frame { from { clip-path:inset(0 13%); } to { clip-path:inset(0); } }
+    @keyframes river-view { from { transform:translateY(-34%) scale(1.1); } to { transform:none; } }
+    @keyframes scroll-invitation { from { opacity:0; transform:translateY(68px); } to { opacity:1; transform:none; } }
+  }
+
+  /* Selecting a cabin uses the actual bounds of its photograph as the opening. */
+  .opening-sunset::view-transition-group(root) { animation:none; background:#142f24; }
+  .opening-sunset::view-transition-old(root) { animation: leave-cabin 900ms ease-in both; mix-blend-mode:normal; }
+  .opening-sunset::view-transition-new(root) {
+    mix-blend-mode:normal;
+    animation: unfold 1250ms cubic-bezier(.68,0,.2,1) both, dissolve-sunset 420ms ease-out both;
+  }
+  .opening-sunset .sun-photo { animation: settle 1250ms cubic-bezier(.22,.6,.22,1) backwards; }
+  .opening-sunset .sunset::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 42% 46%,#ffce7b9c,transparent 58%);
+    animation: amber-light 1050ms ease-in-out both;
+  }
+  .opening-sunset .sun-intro { animation: invitation 680ms 545ms var(--motion-ease) backwards; }
+  .opening-sunset .sun-form { animation: invitation 580ms 670ms var(--motion-ease) backwards; }
+  @media(max-width:800px) {
+    .opening-sunset .sun-photo { transform-origin:50% 100%; }
+    .opening-sunset .sunset::after { height:610px; }
+  }
+  @keyframes leave-cabin { 56%,100% { opacity:.18; } }
+  @keyframes unfold { from { clip-path:inset(var(--cabin-frame)); } 82%,100% { clip-path:inset(0); } }
+  @keyframes dissolve-sunset { from { opacity:0; } to { opacity:1; } }
+  @keyframes settle { from { transform:scale(1.14); } to { transform:none; } }
+  @keyframes amber-light { 0%,100% { opacity:0; } 42% { opacity:1; } }
+  @keyframes invitation { from { opacity:0; transform:translateY(52px); } to { opacity:1; transform:none; } }
+}

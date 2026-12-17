@@ -1,0 +1,299 @@
+/* Both editions reuse the same form controls, itinerary, map and cabin state. */
+.journal-cover, .cinema-cover { display:none; }
+:is([data-design="journal"],[data-design="cinema"]) :is(.hero-photo,.atlas-edge) { display:none; }
+:is([data-design="journal"],[data-design="cinema"]) .brand img { filter:grayscale(1) sepia(.35); }
+@media(max-height:760px) {
+  #design-dialog { padding:18px; max-height:94dvh; }
+  #design-dialog h2 { font-size:27px; margin-bottom:16px; }
+  .design-options { gap:6px; }
+  .design-options button { padding:9px 12px; }
+}
+
+/* Путевой журнал — title page, index of destinations and a timetable with a margin. */
+[data-design="journal"] {
+  --ink:#352529; --paper:#f5eee4; --paper-light:#fffaf2; --line:#ccb8a7;
+  --green:#762e3a; --green-deep:#421d27; --rust:#8d3c31; --muted:#715956;
+}
+[data-design="journal"] body { background:var(--paper); }
+[data-design="journal"] .masthead { position:relative; border-bottom:3px double var(--line); }
+[data-design="journal"] .button:hover { background:#531f2c; color:white; }
+[data-design="journal"] .hero {
+  width:var(--wrap); margin:clamp(34px,4vw,70px) auto 0;
+  display:grid; grid-template-columns: minmax(0, .86fr) minmax(0,1.14fr);
+  grid-template-areas:'title cover' 'search cover'; gap:34px 8%;
+  padding-bottom:clamp(36px,4vw,68px); border-bottom:1px solid var(--ink);
+}
+[data-design="journal"] .hero-top { display:contents; }
+[data-design="journal"] .hero-copy { grid-area:title; padding:0; text-align:left; animation:none; align-self:end; }
+[data-design="journal"] .hero-label { justify-content:start; letter-spacing:.15em; margin:0 0 25px; }
+[data-design="journal"] .hero-label::after { display:none; }
+[data-design="journal"] h1 { font-size:clamp(84px,9vw,146px); line-height:.86; color:var(--green-deep); }
+[data-design="journal"] h1 i { display:block; padding-left:.43em; color:var(--green); }
+[data-design="journal"] .hero-intro { margin:30px 0 0; font:italic clamp(20px,1.85vw,30px)/1.22 var(--serif); color:var(--muted); max-width:27ch; }
+[data-design="journal"] .journal-cover { display:grid; grid-area:cover; grid-template-rows:1fr auto; position:relative; }
+.journal-frame { position:relative; min-height:clamp(410px,41vw,690px); overflow:hidden; border-radius:50% 50% 0 0 / 48% 48% 0 0; }
+.journal-frame img { position:absolute; width:100%; height:100%; object-fit:cover; object-position:29% 56%; }
+.journal-frame::after { content:''; position:absolute; inset:10px; border:1px solid #fff9db99; border-radius:inherit; }
+.journal-seal { position:absolute; width:clamp(102px,9.5vw,154px); left:0; top:60%; translate:-49% -50%; rotate:-16deg; color:#ffedc8; }
+.journal-cover figcaption { display:flex; align-items:center; justify-content:space-between; margin-top:12px; gap:8px; }
+.journal-cover figcaption span { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.16em; }
+.journal-cover a { font:italic 18px var(--serif); }
+[data-design="journal"] .finder { grid-area:search; width:100%; margin:0; align-self:start; }
+[data-design="journal"] .finder-form {
+  grid-template-columns:1.15fr 1fr; gap:15px 10px; padding:18px 0 0;
+  border-top:1px solid var(--ink); background:none; box-shadow:none;
+}
+[data-design="journal"] .finder-title { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; padding:0; border:none; }
+[data-design="journal"] .finder .field { padding:0; border:none; }
+[data-design="journal"] .finder select { font-size:15px; }
+[data-design="journal"] .finder button { grid-column:1/-1; min-height:50px; }
+[data-design="journal"] .destination button { background:var(--green-deep); }
+[data-design="journal"] .destination button::before { background:linear-gradient(transparent 25%,#27151de6); }
+[data-design="journal"] .route-picker { gap:24px; align-items:start; }
+[data-design="journal"] .section-heading h2 { color:var(--green-deep); }
+[data-design="journal"] .sailings h2 { color:inherit; }
+[data-design="journal"] .sailings :is(.section-heading p:last-child,.sailing-vessel,.sailing-nights,.sailing-price-basis,.result-count) { color:#e7d5ca; }
+:is([data-design="journal"],[data-design="golden"]) .sailing-row + .sailing-row, [data-design="journal"] :is(.sailing-list,.filters) { border-color:#93646a; }
+[data-design="journal"] .sailings .button-outline:hover { background:var(--paper-light); color:var(--green); }
+[data-design="journal"] :is(.cabins,.sunset) { --linen:var(--paper); --pine:var(--green); --seam:var(--line); }
+[data-design="journal"] :is(.cabin-info,.pass-budget) { background:#eadbcd; }
+[data-design="journal"] :is(.cabin-copy h3,.cabin-copy .c-desc,.sun-form,.cabins select,.sun-form input,.sun-form select) { color:var(--ink); }
+[data-design="journal"] :is(.pass,.sun-form) { --pine:var(--green); --sheet:var(--paper-light); --thread:var(--line); }
+[data-design="journal"] .sun-form { border:1px solid var(--line); outline:1px solid var(--line); outline-offset:-9px; }
+[data-design="journal"] :is(.c-choose,.c-zoom,.sun-form button):hover { background:var(--green-deep); }
+@media(min-width:901px) {
+  [data-design="journal"] .atlas {
+    display:grid; grid-template-columns:minmax(0, .84fr) minmax(0, 2fr);
+    gap:0 5%; align-items:start;
+  }
+  [data-design="journal"] .atlas>.section-heading { display:block; grid-area:1/1; }
+  [data-design="journal"] .atlas>.section-heading h2 { font-size:clamp(45px,4.7vw,80px); }
+  [data-design="journal"] .atlas>.section-heading>p { margin-top:22px; }
+  [data-design="journal"] .route-picker { grid-area:1/2; grid-template-columns:1fr 1fr; }
+  [data-design="journal"] .destination:nth-child(even) { translate:0 38px; }
+  [data-design="journal"] .destination button { height:clamp(200px,18vw,315px); }
+  [data-design="journal"] .demo { grid-column:2; margin-top:58px; }
+  [data-design="journal"] :is(#chart-home,.stop-story) { grid-column:1/-1; }
+  :is([data-design="journal"],[data-design="golden"]) .sailings>.wrap {
+    display:grid; grid-template-columns:minmax(210px,23%) minmax(0,1fr); column-gap:5%; align-items:start;
+  }
+  :is([data-design="journal"],[data-design="golden"]) .sailings .section-heading { grid-column:1/-1; }
+  :is([data-design="journal"],[data-design="golden"]) .filters { grid-area:2/1/5; grid-template-columns:1fr; position:sticky; top:16px; gap:15px; }
+  :is([data-design="journal"],[data-design="golden"]) .sailings :is(.section-tools,.sailing-list,#show-all) { grid-column:2; }
+  :is([data-design="journal"],[data-design="golden"]) .sailing-row {
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    grid-template-areas:'period fare' 'route action'; gap:14px; padding:26px 0;
+  }
+  :is([data-design="journal"],[data-design="golden"]) .sailing-row .row-tools { justify-self:end; flex-direction:row; }
+  :is([data-design="journal"],[data-design="golden"]) .sailing-fare { text-align:right; }
+  [data-design="journal"] .sailing-price-basis { display:inline; }
+  :is([data-design="journal"],[data-design="golden"]) #show-all { justify-self:start; }
+  :is([data-design="journal"],[data-design="golden"]) .ship-gallery { grid-template-columns:repeat(12,minmax(0,1fr)); gap:40px 30px; align-items:end; }
+  :is([data-design="journal"],[data-design="golden"]) .ship-gallery figure { grid-column:span 5; }
+  :is([data-design="journal"],[data-design="golden"]) .ship-gallery figure:is(:first-child,:last-child) { grid-column:span 7; }
+  :is([data-design="journal"],[data-design="golden"]) .ship-gallery img { aspect-ratio:1.45; }
+  [data-design="journal"] .cabins {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);
+    column-gap:5%; grid-template-rows:auto 1fr auto auto auto;
+  }
+  [data-design="journal"] .cabin-head { display:block; }
+  [data-design="journal"] .cabin-head>p { margin-top:18px; }
+  [data-design="journal"] .cabin-controls { grid-template-columns:1fr 1fr; align-self:end; margin-bottom:0; }
+  [data-design="journal"] .cabin-controls label:nth-child(3), [data-design="journal"] .c-zoom { grid-column:1/-1; }
+  [data-design="journal"] .cabin-info { grid-area:1/2/3; grid-template-columns:1fr; grid-template-rows:1fr auto; }
+  [data-design="journal"] .cabin-photo { min-height:250px; }
+  [data-design="journal"] .cabin-copy { padding:24px 30px; }
+  [data-design="journal"] .cabins :is(.plan-window,.plan-foot,.horizon) { grid-column:1/-1; }
+  [data-design="journal"] .plan-window { margin-top:28px; }
+  :is([data-design="journal"],[data-design="golden"]) .sun-grid { grid-template-columns:1fr 1.16fr; }
+  :is([data-design="journal"],[data-design="golden"]) .sun-intro { grid-area:1/2; }
+  :is([data-design="journal"],[data-design="golden"]) .sun-photo { object-position:20% center; }
+  :is([data-design="journal"],[data-design="golden"]) .sunset::before { background:linear-gradient(0deg,#280c13e6,transparent 70%),linear-gradient(270deg,#280c1366,transparent); }
+}
+@media(max-width:900px) {
+  [data-design="journal"] .hero {
+    grid-template-columns:1fr 1fr; gap:26px 5%; grid-template-areas:'title cover' 'search search';
+  }
+  [data-design="journal"] .hero-copy { align-self:center; }
+  [data-design="journal"] h1 { font-size:10vw; }
+  [data-design="journal"] .hero-label { font-size:10px; letter-spacing:.09em; }
+  .journal-frame { min-height:340px; }
+  .journal-seal { top:76%; width:78px; }
+  .journal-cover figcaption span { display:none; }
+}
+@media(max-width:600px) {
+  [data-design="journal"] .hero { grid-template-areas:'title' 'cover' 'search'; grid-template-columns:1fr; gap:22px; margin-top:26px; }
+  [data-design="journal"] .hero-label { margin-bottom:16px; }
+  [data-design="journal"] h1 { font-size:13.6vw; }
+  [data-design="journal"] h1 i { display:inline-block; padding-left:0; }
+  [data-design="journal"] .hero-intro { margin-top:14px; font-size:18px; max-width:100%; }
+  .journal-frame { min-height:65vw; border-radius:50% 50% 0 0 / 63% 63% 0 0; }
+  .journal-seal { top:9%; left:10%; width:70px; }
+  .journal-cover a { font-size:16px; }
+  [data-design="journal"] .finder select { font-size:14px; }
+  [data-design="journal"] .route-picker { grid-template-columns:1fr; gap:15px; }
+  [data-design="journal"] .destination button { height:44vw; padding:18px; }
+  [data-design="journal"] .destination strong { font-size:27px; }
+}
+@media(max-width:380px) {
+  [data-design="journal"] .finder-form { grid-template-columns:1fr; }
+}
+
+/* Киноафиша — manually selected scenes, a route index and a gallery of departures. */
+[data-design="cinema"] {
+  --ink:#14272a; --green:#245657; --green-deep:#101e21; --rust:#885124;
+  --line:#b6c1ba; --paper:#edf0e9; --paper-light:#fcfbf2; --muted:#495e5c;
+  --spot:#f4cd70;
+}
+[data-design="cinema"] body { background:var(--paper); }
+:is([data-design="cinema"],[data-design="golden"]) .masthead { color:white; border-color:#ffffff59; }
+:is([data-design="cinema"],[data-design="golden"]) .masthead :is(.saved-link b,.saved-link:hover) { color:var(--spot); }
+:is([data-design="cinema"],[data-design="golden"]) #mobile-menu { color:var(--ink); }
+:is([data-design="cinema"],[data-design="golden"]) .masthead nav a::after { background:var(--spot); }
+[data-design="cinema"] .hero-top { height:auto; background:var(--green-deep); }
+:is([data-design="cinema"],[data-design="golden"]) .hero-copy {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0;
+}
+[data-design="cinema"] .cinema-cover {
+  display:flex; flex-direction:column; justify-content:center;
+  min-height:clamp(670px,96svh,1050px); width:var(--wrap); margin:auto; color:white;
+  padding:142px 0 170px;
+}
+.cinema-frame, .cinema-frame img, .cinema-frame::after { position:absolute; inset:0; width:100%; height:100%; }
+.cinema-frame { z-index:-1; }
+.cinema-frame img { object-fit:cover; object-position:33% center; }
+.cinema-frame::after {
+  content:''; background:linear-gradient(180deg,#071014ba,transparent 30%,transparent 56%,#081415f5),
+    linear-gradient(90deg,transparent 16%,#06171a38 37%,#041518b8 76%);
+}
+.cinema-copy { width:52%; margin-left:auto; text-shadow:0 2px 12px #04151890; }
+.cinema-kicker { font:600 12px/1.5 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--spot); }
+.cinema-title { font:400 clamp(58px,6.6vw,114px)/.93 var(--serif); letter-spacing:-.06em; margin:18px 0 24px; text-wrap:balance; overflow-wrap:anywhere; }
+.cinema-note { font-size:clamp(16px,1.35vw,22px); line-height:1.55; max-width:42ch; text-wrap:balance; }
+.cinema-actions { display:flex; align-items:center; gap:clamp(18px,2.4vw,36px); margin-top:32px; }
+[data-design="cinema"] :is(.cinema-trips,.masthead .button-small,.sailing-row .button,.c-choose,.sun-form button) {
+  background:var(--spot); color:var(--green-deep); border:1px solid transparent;
+}
+[data-design="cinema"] :is(.cinema-trips,.masthead .button-small,.sailing-row .button,.c-choose,.sun-form button):hover { background:#ffe5a7; color:var(--green-deep); }
+.cinema-map { background:none; color:inherit; border:0; padding:8px 0; border-bottom:1px solid #fff9; font-weight:600; }
+.cinema-rail { position:absolute; bottom:20px; width:var(--wrap); }
+.cinema-scenes { display:grid; grid-template-columns:.7fr repeat(4,1fr); gap:18px; }
+.cinema-scenes button {
+  text-align:left; padding:16px 0; background:none; border:none; border-top:1px solid #ffffff72;
+  font:500 clamp(14px,1.28vw,22px)/1.3 var(--sans); color:white;
+}
+.cinema-scenes small { color:#e7dfc8; font:italic 16px var(--serif); margin-right:12px; }
+.cinema-scenes button:is(:hover,[aria-pressed=true]) { border-color:var(--spot); color:var(--spot); box-shadow:inset 0 2px var(--spot); }
+.cinema-credit, .cinema-credit .credits { font-size:12px; color:#e7ebe4; text-align:right; margin:0; }
+.cinema-cover :focus-visible, [data-design="cinema"] .masthead :focus-visible { outline-color:var(--spot); }
+[data-design="cinema"] .finder { width:100%; margin:0; background:var(--green-deep); }
+[data-design="cinema"] .finder-form { padding:24px 0; width:var(--wrap); margin:auto; background:none; color:white; box-shadow:none; }
+[data-design="cinema"] .finder :is(.field,.finder-title span) { color:#f8e6bf; }
+[data-design="cinema"] .finder select { appearance:auto; color-scheme:dark; background:var(--green-deep); color:white; }
+[data-design="cinema"] .finder button { background:none; border-color:var(--spot); }
+[data-design="cinema"] .finder button:hover { color:var(--spot); }
+[data-design="cinema"] .section-heading { display:block; text-align:center; }
+[data-design="cinema"] .section-heading .eyebrow { justify-content:center; }
+[data-design="cinema"] .section-heading .eyebrow::after { content:''; width:48px; height:1px; background:currentColor; }
+[data-design="cinema"] .section-heading>p { margin:16px auto 0; max-width:64ch; }
+[data-design="cinema"] .route-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
+[data-design="cinema"] .destination button {
+  height:clamp(172px,14vw,235px); flex-direction:row; align-items:center; justify-content:start;
+  padding:0 6% 0 42%; gap:10px; background:#162b2e;
+}
+[data-design="cinema"] .destination button img { width:42%; }
+[data-design="cinema"] .destination button::before { background:linear-gradient(90deg,transparent 20%,#162b2e 42%); }
+[data-design="cinema"] .destination button small { left:5%; top:13%; }
+[data-design="cinema"] .destination strong { font-size:clamp(24px,2.35vw,40px); margin-bottom:22px; }
+[data-design="cinema"] .destination span { position:absolute; top:calc(50% + 24px); color:var(--spot); }
+[data-design="cinema"] .destination button[aria-pressed=true] { outline:3px solid #ba8435; }
+[data-design="cinema"] .destination button[aria-pressed=true]::after { width:23px; height:23px; line-height:23px; inset:10px 10px auto auto; }
+[data-design="cinema"] .sailing-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr)); gap:22px; border:none; }
+[data-design="cinema"] .sailing-row {
+  grid-template-columns:1fr; grid-template-areas:'photo' 'period' 'route' 'fare' 'action';
+  grid-template-rows:auto auto 1fr auto auto; align-items:start;
+  padding:0 24px 24px; border:1px solid #ffffff38; background:#192d30; gap:16px;
+}
+[data-design="cinema"] .sailing-row::before {
+  content:''; grid-area:photo; margin:0 -24px 4px; height:clamp(155px,14vw,240px);
+  background:linear-gradient(0deg,#192d3077,transparent 45%),var(--vessel) center 56%/cover;
+}
+[data-design="cinema"] [data-vessel="pushkin"] { --vessel:url('assets/alexander-pushkin.webp'); }
+[data-design="cinema"] [data-vessel="rostropovich"] { --vessel:url('assets/mstislav-rostropovich.webp'); }
+[data-design="cinema"] [data-vessel="mustai"] { --vessel:url('assets/volga-hero.webp'); }
+[data-design="cinema"] [data-vessel="korotkov"] { --vessel:url('assets/konstantin-korotkov.webp'); }
+[data-design="cinema"] .sailing-date { font:650 16px var(--sans); color:var(--spot); }
+[data-design="cinema"] .sailing-row h3 { font:400 clamp(24px,2.1vw,36px)/1.1 var(--serif); }
+[data-design="cinema"] .sailing-fare { text-align:left; border-top:1px solid #ffffff35; padding-top:14px; }
+[data-design="cinema"] .sailing-price, [data-design="cinema"] .sailing-price-basis { display:inline; }
+[data-design="cinema"] .sailing-row .row-tools { flex-direction:row; justify-content:space-between; }
+[data-design="cinema"] .ship-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); }
+[data-design="cinema"] .ship-gallery img { aspect-ratio:1.15; }
+[data-design="cinema"] .ship-gallery .ship-name-link { font-size:clamp(18px,1.75vw,26px); }
+[data-design="cinema"] :is(.cabins,.sunset) { --linen:var(--paper); --pine:var(--green-deep); }
+[data-design="cinema"] .cabin-info { background:var(--green-deep); color:white; grid-template-columns:1.6fr 1fr; }
+[data-design="cinema"] .cabin-copy .log-label { color:var(--spot); }
+[data-design="cinema"] .cabin-copy .c-desc { color:#e2ebe6; }
+[data-design="cinema"] .sun-form { border-top:5px solid var(--spot); }
+@media(min-width:1001px) {
+  :is([data-design="cinema"],[data-design="golden"]) .interior-panel {
+    display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:16px 32px; align-items:start;
+  }
+  :is([data-design="cinema"],[data-design="golden"]) :is(#day-scenes,#scene-text) { grid-column:1/-1; }
+  :is([data-design="cinema"],[data-design="golden"]) #day-scenes { width:100%; }
+  :is([data-design="cinema"],[data-design="golden"]) .interior-stage { margin-top:0; }
+  :is([data-design="cinema"],[data-design="golden"]) .interior-stage img { aspect-ratio:1.65; }
+  :is([data-design="cinema"],[data-design="golden"]) .interior-photos { margin:0; }
+  :is([data-design="cinema"],[data-design="golden"]) .interior-profile { grid-area:3/2/6; display:flex; flex-direction:column; margin-top:0; gap:20px; }
+  [data-design="cinema"] .cabin-info { grid-template-columns:minmax(0,1fr); }
+  [data-design="cinema"] .cabin-info>* { grid-area:1/1; }
+  [data-design="cinema"] .cabin-photo { min-height:clamp(430px,36vw,610px); }
+  [data-design="cinema"] .cabin-photo::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#0c181bfa,#091719c2 35%,transparent 73%); z-index:1; }
+  [data-design="cinema"] .cabin-photo span { left:auto; right:14px; z-index:2; }
+  [data-design="cinema"] .c-variant { z-index:2; }
+  [data-design="cinema"] .cabin-copy { width:min(50%,560px); padding:4.5%; z-index:2; }
+  [data-design="cinema"] .sun-grid { grid-template-columns:1fr; gap:26px; padding-top:clamp(130px,16vw,300px); }
+  [data-design="cinema"] .sunset::before { background:linear-gradient(90deg,#0b2021ad,transparent 82%),linear-gradient(0deg,#101e21dd,transparent 68%); }
+  [data-design="cinema"] .sun-intro { padding:0; text-shadow:0 2px 12px #141514aa; }
+  [data-design="cinema"] .sun-intro i { display:inline; }
+  [data-design="cinema"] .sun-intro h2+p { max-width:none; margin:14px 0 4px; }
+  [data-design="cinema"] .sun-form { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:12px 20px; align-items:end; padding:32px; }
+  [data-design="cinema"] .sun-form :is(h3,.log-label,.r-note,.r-privacy,.r-status) { grid-column:1/-1; margin:0; }
+  [data-design="cinema"] .sun-form label { margin:0; }
+  [data-design="cinema"] .sun-form button { min-height:46px; }
+  [data-design="cinema"] .sun-form .r-status:empty { display:none; }
+}
+@media(max-width:1000px) {
+  [data-design="cinema"] .ship-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-design="cinema"] .route-picker { grid-template-columns:1fr; gap:15px; }
+  [data-design="cinema"] .cabin-info { grid-template-columns:1fr; }
+  .cinema-scenes { gap:8px; }
+  .cinema-scenes small { display:none; }
+  .cinema-note { font-size:15px; }
+}
+@media(max-width:800px) {
+  [data-design="cinema"] .cinema-cover { min-height:max(740px,96svh); padding:250px 0 212px; justify-content:flex-end; }
+  .cinema-frame img { object-position:33% center; }
+  .cinema-frame::after { background:linear-gradient(#071014bc,transparent 25%,#0715188f 45%,#081415fa 82%); }
+  .cinema-copy { width:100%; }
+  .cinema-title { font-size:clamp(44px,11vw,70px); margin:12px 0 18px; }
+  .cinema-scenes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
+  .cinema-scenes button { padding:11px 0; font-size:14px; }
+  .cinema-scenes button:first-child { grid-column:1/-1; }
+  .cinema-credit { margin-top:10px; text-align:left; }
+  .cinema-credit .credits { text-align:left; }
+  .cinema-actions { margin-top:22px; gap:16px; }
+  .cinema-actions button { padding-inline:10px; font-size:14px; }
+  [data-design="cinema"] .destination span { font-size:13px; top:calc(50% + 32px); }
+  [data-design="cinema"] .destination strong { font-size:clamp(21px,5vw,30px); }
+}
+@media(max-width:450px) {
+  [data-design="cinema"] .sailing-row { padding:0 16px 18px; }
+  [data-design="cinema"] .sailing-row::before { margin:0 -16px 0; }
+  [data-design="cinema"] .sailing-row .button { padding-inline:14px; }
+  [data-design="cinema"] .destination button { padding-left:34%; }
+  [data-design="cinema"] .destination button img { width:34%; }
+  [data-design="cinema"] .destination button::before { background:linear-gradient(90deg,transparent 8%,#162b2e 34%); }
+  [data-design="cinema"] .destination span { font-size:12px; }
+  .cinema-actions { gap:10px; }
+}
